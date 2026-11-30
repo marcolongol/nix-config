@@ -8,7 +8,7 @@
   ...
 }: let
   sddm-astronaut = pkgs.sddm-astronaut.override {
-    # embeddedTheme = "black_hole";
+    embeddedTheme = "japanese_aesthetic";
   };
 in {
   options.roles.desktop.enable = lib.mkEnableOption "desktop environment (Hyprland, SDDM, Pipewire)";
