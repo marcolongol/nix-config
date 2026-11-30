@@ -11,6 +11,11 @@
     then "zen-beta"
     else "chromium";
 in {
+  # greetd starts uwsm without a login shell, so the session never sourced HM's vars (PATH lost ~/.local/bin).
+  xdg.configFile."uwsm/env".text = ''
+    . "${config.home.profileDirectory}/etc/profile.d/hm-session-vars.sh"
+  '';
+
   services.hyprpaper = {
     settings = {
       splash = false;
