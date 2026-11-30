@@ -29,6 +29,9 @@
 
         # Stops TLP re-enabling btusb runtime PM (see modprobe option below).
         USB_EXCLUDE_BTUSB = 1;
+
+        # TLP's AC default "on" pins the dGPU's HDMI audio function awake, which keeps the whole NVIDIA GPU out of D3.
+        RUNTIME_PM_ON_AC = "auto";
       };
     };
 
