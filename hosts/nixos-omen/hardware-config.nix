@@ -55,6 +55,9 @@
   # Blackwell (RTX 50) is only supported by the open kernel module.
   hardware.nvidia.open = true;
 
+  # nvidia-powerd: lets the 5070 go past its 70W default (up to 115W) by borrowing CPU headroom.
+  hardware.nvidia.dynamicBoost.enable = true;
+
   hardware.enableAllFirmware = true;
 
   hardware.bluetooth = {
