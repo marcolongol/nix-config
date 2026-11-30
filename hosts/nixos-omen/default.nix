@@ -15,10 +15,13 @@
     laptop.enable = true;
     desktop.enable = true;
     nfsClient.enable = true;
-    # wipe stays off until host keys and machine-id are in /persist (README: Adding a machine).
     impermanent = {
       enable = true;
       persistCoredumps = true;
+      wipe = {
+        enable = true;
+        acknowledgeDataLoss = true;
+      };
     };
     gaming.enable = true;
     docker.enable = true;
