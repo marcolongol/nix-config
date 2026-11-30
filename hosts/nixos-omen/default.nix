@@ -8,6 +8,7 @@
   imports = [
     ./disko-config.nix
     ./hardware-config.nix
+    ./keyboard-rgb.nix
   ];
 
   roles = {
