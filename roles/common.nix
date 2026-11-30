@@ -96,7 +96,6 @@
       };
 
       boot.zfs.forceImportRoot = false;
-      boot.loader.systemd-boot.configurationLimit = 10;
       boot.kernelParams = ["loglevel=3" "quiet"];
 
       boot.tmp = {

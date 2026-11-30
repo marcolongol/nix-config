@@ -62,6 +62,12 @@ in {
       # Graphical boot splash; stylix's plymouth target themes it from the palette.
       boot.plymouth.enable = true;
 
+      # Limine over systemd-boot: its menu is themeable, and stylix's limine target does it.
+      boot.loader.limine = {
+        enable = true;
+        maxGenerations = 10;
+      };
+
       services = {
         # Secret Service daemon (org.freedesktop.secrets). Apps like Anytype
         # (via libsecret) persist their vault key here instead of prompting

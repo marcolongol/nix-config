@@ -15,7 +15,6 @@
   boot = {
     initrd.availableKernelModules = ["xhci_pci" "ahci" "nvme" "usbhid" "usb_storage"];
     loader = {
-      systemd-boot.enable = true;
       efi.canTouchEfiVariables = true;
     };
     kernelModules = ["kvm-amd"];

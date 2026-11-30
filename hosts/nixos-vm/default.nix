@@ -30,7 +30,6 @@
     fsType = "vfat";
   };
 
-  boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
   # VM can't decrypt SOPS passwords (no host keys at build time); use a
