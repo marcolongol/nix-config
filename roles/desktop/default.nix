@@ -59,6 +59,9 @@ in {
       # for the brightness OSD without root.
       services.udev.packages = [pkgs.swayosd];
 
+      # Graphical boot splash; stylix's plymouth target themes it from the palette.
+      boot.plymouth.enable = true;
+
       services = {
         # Secret Service daemon (org.freedesktop.secrets). Apps like Anytype
         # (via libsecret) persist their vault key here instead of prompting
