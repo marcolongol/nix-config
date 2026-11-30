@@ -31,6 +31,7 @@
     "bluetooth",
     "network",
     "custom/inhibit",
+    "power-profiles-daemon",
     "battery",
     "custom/notification",
     "custom/separator",

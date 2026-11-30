@@ -290,6 +290,16 @@
     "tooltip-format": "Notifications\nLeft: panel (Super+N)  Right: DND toggle",
     "tooltip": true
   },
+  "power-profiles-daemon": {
+    "format": "{icon}",
+    "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
+    "format-icons": {
+      "default": "󰓅",
+      "performance": "󰓅",
+      "balanced": "󰾅",
+      "power-saver": "󰾆"
+    }
+  },
   "custom/inhibit": {
     "format": "{}",
     "return-type": "json",

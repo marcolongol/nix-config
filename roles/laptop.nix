@@ -11,6 +11,8 @@
     # common-pc-laptop so desktop builds are unaffected.
     services.tlp = {
       enable = lib.mkDefault (!config.services.power-profiles-daemon.enable);
+      # power-profiles-daemon D-Bus API for the waybar profile switcher.
+      pd.enable = true;
       settings = {
         # intel_pstate "powersave" still turbos on demand; "performance" pinned ~3.5 GHz with k3s idle.
         CPU_SCALING_GOVERNOR_ON_AC = "powersave";

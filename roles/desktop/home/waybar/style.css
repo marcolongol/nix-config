@@ -36,6 +36,7 @@
 #network,
 #bluetooth,
 #custom-inhibit,
+#power-profiles-daemon,
 #battery,
 #custom-notification,
 #custom-power-menu {
@@ -351,6 +352,7 @@ tooltip label {
 #wireplumber,
 #backlight,
 #custom-inhibit,
+#power-profiles-daemon,
 #custom-notification,
 #battery,
 #custom-weather,
@@ -378,6 +380,7 @@ tooltip label {
 #wireplumber:hover,
 #backlight:hover,
 #custom-inhibit:hover,
+#power-profiles-daemon:hover,
 #custom-notification:hover,
 #battery:hover,
 #custom-weather:hover {
@@ -463,6 +466,17 @@ tooltip label {
   box-shadow:
     0 0 12px alpha(@base0A, 0.6),
     inset 0 1px 0 alpha(#ffffff, 0.35);
+}
+
+/* ============================================================================
+ * POWER PROFILE (platform_profile via power-profiles-daemon / tlp-pd)
+ * ============================================================================ */
+#power-profiles-daemon.performance {
+  color: @base08;
+}
+
+#power-profiles-daemon.power-saver {
+  color: @base0B;
 }
 
 /* ============================================================================

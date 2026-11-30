@@ -50,6 +50,9 @@
       # Native Wayland for Electron/Chromium apps instead of XWayland.
       environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
+      # Backs the waybar profile switcher; laptops get the same D-Bus API from TLP's pd instead.
+      services.power-profiles-daemon.enable = lib.mkDefault (!config.roles.laptop.enable);
+
       # udev rule so swayosd-server (user session) can write /sys/class/backlight
       # for the brightness OSD without root.
       services.udev.packages = [pkgs.swayosd];
