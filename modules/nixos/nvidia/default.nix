@@ -161,7 +161,7 @@ in {
         modesetting.enable = cfg.settings.modesetting;
         powerManagement.enable = cfg.powerManagement.enable;
         powerManagement.finegrained = cfg.powerManagement.finegrained;
-        open = false;
+        open = lib.mkDefault false;
         nvidiaSettings = true;
         package = cfg.package;
 

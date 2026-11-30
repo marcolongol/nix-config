@@ -26,6 +26,12 @@ in {
     (lib.mkIf config.roles.common.enable {
       time.timeZone = "America/New_York";
 
+      # Without a regdomain, non-Intel Wi-Fi (MT7925 on nixos-omen) treats 5 GHz as passive-only and sits on 2.4 GHz.
+      hardware.wirelessRegulatoryDatabase = true;
+      boot.extraModprobeConfig = ''
+        options cfg80211 ieee80211_regdom="US"
+      '';
+
       # Announce this host on the LAN (<host>.local).
       services.avahi.settings.publish = {
         disable-publishing = false;

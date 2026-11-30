@@ -35,7 +35,7 @@ Same checks as CI (`.github/workflows/check-flakes.yaml`):
 ```sh
 nix fmt -- --check .
 nix flake check
-for h in nixos-lt nixos-dt nixos-vm nixos-wsl; do
+for h in nixos-lt nixos-dt nixos-omen nixos-vm nixos-wsl; do
   nix eval --raw ".#nixosConfigurations.$h.config.system.build.toplevel.drvPath"
 done
 nix eval --raw .#homeConfigurations.lucas.activationPackage.drvPath

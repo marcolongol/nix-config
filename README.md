@@ -13,6 +13,7 @@ starting point of your own, use `nix flake init -t github:marcolongol/omninix`.
 |---|---|---|
 | `nixos-lt` | Laptop | common, laptop, desktop, gaming, docker, nfsClient, impermanent (with root wipe) |
 | `nixos-dt` | Desktop | common, desktop, gaming, docker, nfsClient, impermanent (with root wipe) |
+| `nixos-omen` | HP Omen 15 laptop, LUKS-encrypted | common, laptop, desktop, gaming, docker, nfsClient, impermanent |
 | `nixos-vm` | Throwaway VM for testing | common, desktop, nfsClient |
 | `nixos-wsl` | WSL distro, stock `nixos` user, no Home Manager | common |
 
