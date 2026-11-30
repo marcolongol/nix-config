@@ -96,6 +96,8 @@
       };
 
       boot.zfs.forceImportRoot = false;
+      # Newest hardware support (Arrow Lake, RTX 50, MT7925, RDNA); hosts can pin an LTS.
+      boot.kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
       boot.kernelParams = ["loglevel=3" "quiet"];
 
       boot.tmp = {

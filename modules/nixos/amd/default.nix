@@ -40,7 +40,6 @@ in {
   config = mkIf cfg.enable {
     services.xserver.videoDrivers = ["amdgpu"];
 
-    boot.kernelPackages = mkDefault pkgs.linuxPackages_latest;
     boot.initrd.kernelModules = ["amdgpu"];
 
     hardware = {
