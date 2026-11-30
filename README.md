@@ -98,7 +98,7 @@ it Waybar, Rofi, MangoHud and so on. There's no matching profile to keep in sync
 | Role | What it does |
 |---|---|
 | `common` | base system: nix settings, SSH, networking, comin GitOps, shared secrets |
-| `desktop` | Hyprland (UWSM), ReGreet (greetd), Pipewire, Stylix; home side: Waybar, Rofi, Zen, scripts |
+| `desktop` | Hyprland (UWSM), SDDM, Pipewire, Stylix; home side: Waybar, Rofi, Zen, scripts |
 | `laptop` | power management |
 | `gaming` | Steam, Proton-GE, GameMode; home side: MangoHud, Discord |
 | `docker` | Docker daemon, k3d local DNS |
