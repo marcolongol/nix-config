@@ -65,26 +65,7 @@ in {
     (lib.mkIf config.roles.desktop.enable {
       stylix.image = selectedWallpaper;
 
-      programs = {
-        # VPN agents for these machines.
-        surfshark.enable = true;
-        harmony-sase.enable = true;
-        # TEMPORARY: same posture-check spoof as nixos-lt — macOS-only server-side
-        # profile hits Linux too. Remove once the admin-console profile is corrected.
-        harmony-sase.spoofDpcFiles = ["/dev/null/MacOS_Prohibited_on_TEOCO_VPN"];
-      };
-
-      # Harmony SASE (Perimeter81) keeps its session/auth (Cookies, Local
-      # Storage) here; without this the wiped root forces a re-login on every
-      # boot. Both the legacy and rebranded config dir names are persisted.
-      home-manager.sharedModules = [
-        {
-          omninix.persistence.directories = [
-            ".config/Perimeter81"
-            ".config/Harmony SASE"
-          ];
-        }
-      ];
+      programs.surfshark.enable = true;
 
       # Let the 1Password extension in zen talk to the desktop app.
       environment.etc = {
@@ -96,6 +77,33 @@ in {
           mode = "0755";
         };
       };
+    })
+
+    # Work VPN only on desktops where some user has the worker profile.
+    (lib.mkIf (config.roles.desktop.enable && lib.any (u: config.home-manager.users.${u}.profiles.worker.enable) config.omninix.activeUsers) {
+      programs.harmony-sase = {
+        enable = true;
+        # TEMPORARY: macOS-only server-side posture profile hits Linux too.
+        # Remove once the admin-console profile is corrected.
+        spoofDpcFiles = ["/dev/null/MacOS_Prohibited_on_TEOCO_VPN"];
+      };
+
+      # Harmony SASE disables IPv6 on login and never restores it, so NM retries link-local every 2s; LAN is v4-only.
+      networking.enableIPv6 = false;
+      boot.kernelParams = ["ipv6.disable=1"];
+    })
+
+    (lib.mkIf config.roles.desktop.enable {
+      # Harmony SASE session/auth (Cookies, Local Storage); without it the wiped root forces a re-login every boot.
+      # Gated on the user's own profile: a host-level condition here would make sharedModules depend on itself.
+      home-manager.sharedModules = [
+        ({config, ...}: {
+          omninix.persistence.directories = lib.mkIf config.profiles.worker.enable [
+            ".config/Perimeter81"
+            ".config/Harmony SASE"
+          ];
+        })
+      ];
     })
 
     (lib.mkIf config.roles.docker.enable (let
