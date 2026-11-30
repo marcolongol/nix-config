@@ -21,7 +21,7 @@
       login.sshAgentAuth = true;
       sudo.sshAgentAuth = true;
       hyprlock.sshAgentAuth = true;
-      sddm.sshAgentAuth = true;
+      greetd.sshAgentAuth = true;
     };
 
     # sudo must run PAM for the touch-to-auth path; roles/common.nix asserts this.

@@ -6,12 +6,8 @@
   options,
   pkgs,
   ...
-}: let
-  sddm-astronaut = pkgs.sddm-astronaut.override {
-    embeddedTheme = "japanese_aesthetic";
-  };
-in {
-  options.roles.desktop.enable = lib.mkEnableOption "desktop environment (Hyprland, SDDM, Pipewire)";
+}: {
+  options.roles.desktop.enable = lib.mkEnableOption "desktop environment (Hyprland, ReGreet, Pipewire)";
 
   config = lib.mkIf config.roles.desktop.enable (lib.mkMerge [
     {
@@ -28,7 +24,6 @@ in {
       home-manager.sharedModules = lib.optional (options ? stylix.image) ./home;
 
       environment.systemPackages = [
-        sddm-astronaut
         pkgs.bibata-cursors
         pkgs.playerctl
         pkgs.seahorse
@@ -71,7 +66,7 @@ in {
       services = {
         # Secret Service daemon (org.freedesktop.secrets). Apps like Anytype
         # (via libsecret) persist their vault key here instead of prompting
-        # every boot. The login keyring is unlocked by the SDDM password via
+        # every boot. The login keyring is unlocked by the greeter password via
         # pam_gnome_keyring (enabled below). seahorse is the GUI to inspect it.
         gnome.gnome-keyring.enable = true;
         printing = {
@@ -95,22 +90,8 @@ in {
         };
         displayManager = {
           defaultSession = "hyprland-uwsm";
-          sddm = {
-            enable = true;
-            wayland = {
-              enable = true;
-              compositor = "kwin";
-            };
-            package = pkgs.kdePackages.sddm;
-            theme = "sddm-astronaut-theme";
-            extraPackages = [sddm-astronaut];
-            settings = {
-              Theme = {
-                CursorTheme = "Bibata-Modern-Ice";
-                CursorSize = 24;
-              };
-            };
-          };
+          # ReGreet on greetd; stylix's regreet target themes it (colours, wallpaper, cursor).
+          regreet.enable = true;
         };
       };
 
@@ -135,10 +116,13 @@ in {
         };
       };
 
-      # Unlock the login keyring with the password typed at the SDDM greeter.
+      # Unlock the login keyring with the password typed at the greeter.
       # pam_ssh_agent_auth (yubikey touch) bypasses this, so keep typing your
       # password at the display manager for the keyring to auto-unlock.
-      security.pam.services.sddm.enableGnomeKeyring = true;
+      security.pam.services.greetd.enableGnomeKeyring = true;
+
+      # ReGreet remembers the last user and session here.
+      omninix.persistence.directories = ["/var/lib/regreet"];
 
       security.rtkit.enable = true;
       hardware.graphics.enable = true;
