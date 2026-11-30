@@ -27,11 +27,10 @@
     # GPG auth subkey on YubiKey via pam_ssh_agent_auth, checked against authorized_keys.d; password is fallback.
     security.pam.sshAgentAuth.enable = true;
 
+    # Only where an agent exists; login and sddm run before one starts, so it always failed there.
     security.pam.services = {
-      login.sshAgentAuth = true;
       sudo.sshAgentAuth = true;
       hyprlock.sshAgentAuth = true;
-      sddm.sshAgentAuth = true;
     };
 
     # sudo must run PAM for the touch-to-auth path; roles/common.nix asserts this.

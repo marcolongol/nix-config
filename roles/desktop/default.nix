@@ -152,9 +152,10 @@ in {
       };
 
       # Unlock the login keyring with the password typed at the SDDM greeter.
-      # pam_ssh_agent_auth (yubikey touch) bypasses this, so keep typing your
-      # password at the display manager for the keyring to auto-unlock.
       security.pam.services.sddm.enableGnomeKeyring = true;
+
+      # Desktop notification while the YubiKey waits for a touch (GPG sign, SSH, sudo).
+      programs.yubikey-touch-detector.enable = true;
 
       security.rtkit.enable = true;
       hardware.graphics.enable = true;
