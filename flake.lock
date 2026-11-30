@@ -668,15 +668,16 @@
         "tinted-zed": "tinted-zed"
       },
       "locked": {
-        "lastModified": 1795038909,
-        "narHash": "sha256-u9VYWK6f9T8ZuMliRvX4LUuvJ/k5+6M5y35cZgsyJ8A=",
-        "owner": "nix-community",
+        "lastModified": 1796068409,
+        "narHash": "sha256-nJnQKZ3iIrWs2RtcZD7LyBsa1A/Ei2EscMDrkOVa8A0=",
+        "owner": "marcolongol",
         "repo": "stylix",
-        "rev": "44aafe27b8b3427201dd53c6a464c196b6a956dd",
+        "rev": "4c7e07528ed6aae8a846f3190fe23ca68b61b65b",
         "type": "github"
       },
       "original": {
-        "owner": "nix-community",
+        "owner": "marcolongol",
+        "ref": "sddm-target",
         "repo": "stylix",
         "type": "github"
       }

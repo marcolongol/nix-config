@@ -29,6 +29,12 @@ in {
 
       environment.systemPackages = [
         sddm-astronaut
+        # Only the Breeze SDDM theme from plasma-desktop, without Plasma's apps and KCMs.
+        # A real directory (not a symlink) so stylix's theme.conf.user can merge into it.
+        (pkgs.runCommandLocal "sddm-theme-breeze" {} ''
+          mkdir -p $out/share/sddm/themes
+          cp -r ${pkgs.kdePackages.plasma-desktop}/share/sddm/themes/breeze $out/share/sddm/themes/
+        '')
         pkgs.bibata-cursors
         pkgs.playerctl
         pkgs.seahorse
@@ -105,14 +111,21 @@ in {
               compositor = "kwin";
             };
             package = pkgs.kdePackages.sddm;
-            theme = "sddm-astronaut-theme";
-            extraPackages = [sddm-astronaut];
-            settings = {
-              Theme = {
-                CursorTheme = "Bibata-Modern-Ice";
-                CursorSize = 24;
-              };
-            };
+            # Themed by stylix's sddm target (cursor, font, colours, wallpaper).
+            theme = "breeze";
+            # QML modules the Breeze theme imports; mirrors the plasma6 module.
+            extraPackages =
+              [sddm-astronaut]
+              ++ (with pkgs.kdePackages; [
+                breeze-icons
+                kirigami
+                libplasma
+                plasma-workspace
+                plasma5support
+                qt5compat
+                qtsvg
+                qtvirtualkeyboard
+              ]);
           };
         };
       };

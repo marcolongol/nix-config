@@ -84,7 +84,8 @@
     };
 
     stylix = {
-      url = "github:nix-community/stylix";
+      # Fork with the SDDM target until it lands upstream (nix-community/stylix#74).
+      url = "github:marcolongol/stylix/sddm-target";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
