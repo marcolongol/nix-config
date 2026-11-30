@@ -16,6 +16,8 @@
     programs.libreoffice.enable = true;
     # Remmina plus its tray service at login
     services.remmina.enable = true;
+    # Upstream unit only Requires the target, so it races Hyprland's WAYLAND_DISPLAY export.
+    systemd.user.services.remmina.Unit.After = ["graphical-session.target"];
 
     omninix.persistence.directories = [
       ".config/remmina"
