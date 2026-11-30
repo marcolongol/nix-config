@@ -36,7 +36,7 @@
         output = "eDP-1";
         mode = "2560x1600@180";
         position = "0x0";
-        scale = 1.6;
+        scale = 1.0;
         # VRR in fullscreen only, like nixos-dt.
         vrr = 2;
       }
