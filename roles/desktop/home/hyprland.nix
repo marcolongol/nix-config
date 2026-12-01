@@ -90,7 +90,9 @@ in {
       local terminal = "ghostty"
       local filemanager = "nautilus"
       local browser = "${browser}"
-      local menu = "rofi -show drun -show-icons"
+      -- Apps go through uwsm so each gets its own systemd unit, not Hyprland's.
+      local menu = [[rofi -show drun -show-icons -run-command "uwsm app -- {cmd}"]]
+      local function app(cmd) return hl.dsp.exec_cmd("uwsm app -- " .. cmd) end
 
       hl.curve("easeOutQuint",   { type = "bezier", points = { {0.23, 1},    {0.32, 1} } })
       hl.curve("easeInOutCubic", { type = "bezier", points = { {0.65, 0.05}, {0.36, 1} } })
@@ -104,9 +106,9 @@ in {
       hl.animation({ leaf = "workspaces",       enabled = true, speed = 5, bezier = "easeOutQuint", style = "slide" })
       hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 5, bezier = "easeOutQuint", style = "slidevert" })
 
-      hl.bind(mod .. " + Return", hl.dsp.exec_cmd(terminal))
-      hl.bind(mod .. " + F", hl.dsp.exec_cmd(browser))
-      hl.bind(mod .. " + E", hl.dsp.exec_cmd(filemanager))
+      hl.bind(mod .. " + Return", app(terminal))
+      hl.bind(mod .. " + F", app(browser))
+      hl.bind(mod .. " + E", app(filemanager))
       hl.bind(mod .. " + C", hl.dsp.window.close())
       hl.bind(mod .. " + M", hl.dsp.exit())
       -- Via logind so hypridle's lock_cmd handles it, same as idle and sleep.
