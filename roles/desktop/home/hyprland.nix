@@ -109,6 +109,8 @@ in {
       hl.bind(mod .. " + E", hl.dsp.exec_cmd(filemanager))
       hl.bind(mod .. " + C", hl.dsp.window.close())
       hl.bind(mod .. " + M", hl.dsp.exit())
+      -- Via logind so hypridle's lock_cmd handles it, same as idle and sleep.
+      hl.bind(mod .. " + Escape", hl.dsp.exec_cmd("loginctl lock-session"))
       hl.bind(mod .. " + V", hl.dsp.window.float({ action = "toggle" }))
       hl.bind(mod .. " + SHIFT + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
       hl.bind(mod .. " + CTRL + F", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
