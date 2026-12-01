@@ -45,12 +45,17 @@
 
   omninix.persistence = {
     directories = [
+      ".android"
+      ".cache/spotify-player"
+      ".config/Signal"
+      ".config/anytype"
+      ".config/obsidian"
+      ".config/spotify"
+      ".local/share/QGIS"
+      ".local/share/TelegramDesktop"
       "Personal"
       "Pictures"
       "Work"
-      ".config/spotify"
-      ".config/anytype"
-      ".config/Signal"
     ];
     # Persist only cert.pem; per-tunnel credentials live in sops.
     files = [".cloudflared/cert.pem"];
