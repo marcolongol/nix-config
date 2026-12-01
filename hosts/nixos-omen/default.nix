@@ -34,12 +34,19 @@
   };
 
   # eDP-1: BOE 2560x1600 built-in, 180Hz max; 1.6 scale -> 1600x1000 logical (~197 DPI panel)
+  # ASUS VG278 1920x1080@144 on the same desk/dock as nixos-lt, to the left; matched by description.
   home-manager.users = lib.genAttrs config.omninix.activeUsers (_: {
     wayland.windowManager.hyprland.settings.monitor = [
       {
+        output = "desc:ASUSTek COMPUTER INC VG278 J5LMQS064651";
+        mode = "1920x1080@144";
+        position = "0x0";
+        scale = 1;
+      }
+      {
         output = "eDP-1";
         mode = "2560x1600@180";
-        position = "0x0";
+        position = "1920x0";
         scale = 1.0;
         # VRR in fullscreen only, like nixos-dt.
         vrr = 2;
