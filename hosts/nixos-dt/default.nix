@@ -35,7 +35,6 @@
 
   # DP-2: LG ULTRAGEAR 2560x1440, main monitor, max refresh (164.96Hz)
   # HDMI-A-1: Samsung U28H75x 4K, secondary, landscape, 30Hz max over HDMI (1.5 scale -> 2560x1440 logical)
-  # Workspaces 1-5 on DP-2 (main), 6-10 on HDMI-A-1 (secondary)
   home-manager.users = lib.genAttrs config.omninix.activeUsers (_: {
     wayland.windowManager.hyprland.settings = {
       monitor = [
@@ -56,13 +55,6 @@
           scale = 1.5;
         }
       ];
-      workspace_rule = map (i: {
-        workspace = toString i;
-        monitor =
-          if i <= 5
-          then "DP-2"
-          else "HDMI-A-1";
-      }) (lib.range 1 10);
     };
   });
 }

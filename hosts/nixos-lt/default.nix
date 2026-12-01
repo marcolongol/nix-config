@@ -66,11 +66,10 @@
     ensureDefaultPrinter = "Epson_ET4950";
   };
 
-  # Monitor layout and workspace bindings
+  # Monitor layout
   # eDP-1: Chimei Innolux 1920x1080, built-in display, max refresh 144Hz, primary
   # ASUS VG278 1920x1080@144, secondary via HP USB-C dock DisplayPort, positioned to the left
   # Matched by description: the dock renumbers connectors per port (DP-2 was the dock HDMI path, DP-3 is DP)
-  # Workspaces 1-5 on eDP-1 (primary), 6-10 on the VG278 (secondary)
   home-manager.users = lib.genAttrs config.omninix.activeUsers (_: {
     wayland.windowManager.hyprland.settings = let
       vg278 = "desc:ASUSTek COMPUTER INC VG278 J5LMQS064651";
@@ -89,13 +88,6 @@
           scale = 1;
         }
       ];
-      workspace_rule = map (i: {
-        workspace = toString i;
-        monitor =
-          if i <= 5
-          then "eDP-1"
-          else vg278;
-      }) (lib.range 1 10);
     };
   });
 

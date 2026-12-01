@@ -35,6 +35,8 @@ in {
       pkgs.hyprlandPlugins.hyprbars
       pkgs.hyprlandPlugins.hyprspace
     ];
+    # hyprsplit's Lua library (no plugin): per-monitor workspaces 1-10. Loads before extraConfig.
+    extraLuaFiles.hyprsplit = "${pkgs.hyprlandPlugins.hyprsplit.src}/init.lua";
     # Rendered as hl.config({...}); stylix merges its colors in here too.
     settings.config = {
       general = {
@@ -133,11 +135,15 @@ in {
         hl.bind(mod .. " + SHIFT + " .. key, hl.dsp.window.move({ direction = dir }))
       end
 
+      local hs = require("hyprsplit")
+      hs.config({ num_workspaces = 10 })
       for i = 1, 10 do
         local key = i % 10
-        hl.bind(mod .. " + " .. key, hl.dsp.focus({ workspace = i }))
-        hl.bind(mod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
+        hl.bind(mod .. " + " .. key, hs.dsp.focus({ workspace = i }))
+        hl.bind(mod .. " + SHIFT + " .. key, hs.dsp.window.move({ workspace = i }))
       end
+      -- Pull windows left on a workspace whose monitor was unplugged.
+      hl.bind(mod .. " + G", hs.dsp.grab_rogue_windows())
 
       hl.bind(mod .. " + S", hl.dsp.workspace.toggle_special("magic"))
       hl.bind(mod .. " + D", hl.dsp.workspace.toggle_special("minimized"))
@@ -157,8 +163,8 @@ in {
       hl.bind("CTRL + ALT + S", hl.dsp.exec_cmd([[grim -g "$(slurp)" - | wl-copy]]))
 
       -- Workspace prev/next (also emitted by MX Master gesture button via logiops)
-      hl.bind(mod .. " + CTRL + right", hl.dsp.focus({ workspace = "e+1" }))
-      hl.bind(mod .. " + CTRL + left", hl.dsp.focus({ workspace = "e-1" }))
+      hl.bind(mod .. " + CTRL + right", hs.dsp.focus({ workspace = "e+1" }))
+      hl.bind(mod .. " + CTRL + left", hs.dsp.focus({ workspace = "e-1" }))
       hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 
       hl.bind(mod .. " + comma", hl.dsp.focus({ monitor = "-1" }))
