@@ -110,7 +110,8 @@ in {
       hl.bind(mod .. " + F", app(browser))
       hl.bind(mod .. " + E", app(filemanager))
       hl.bind(mod .. " + C", hl.dsp.window.close())
-      hl.bind(mod .. " + M", hl.dsp.exit())
+      -- uwsm stop, not hl.dsp.exit(): exit pulls Hyprland out from under uwsm's ordered shutdown.
+      hl.bind(mod .. " + M", hl.dsp.exec_cmd("uwsm stop"))
       -- Via logind so hypridle's lock_cmd handles it, same as idle and sleep.
       hl.bind(mod .. " + Escape", hl.dsp.exec_cmd("loginctl lock-session"))
       hl.bind(mod .. " + V", hl.dsp.window.float({ action = "toggle" }))
