@@ -60,9 +60,6 @@
   pname = "harmony-sase";
   version = "10.1.1.339";
 
-  # Agent hardcodes absolute /opt/Perimeter81 paths; the NixOS module overlays that path writable.
-  prefix = "/opt/Perimeter81";
-
   desktopItem = writeText "perimeter81.desktop" ''
     [Desktop Entry]
     Name=Harmony SASE

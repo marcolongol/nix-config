@@ -6,11 +6,7 @@
   options,
   pkgs,
   ...
-}: let
-  sddm-astronaut = pkgs.sddm-astronaut.override {
-    embeddedTheme = "japanese_aesthetic";
-  };
-in {
+}: {
   options.roles.desktop.enable = lib.mkEnableOption "desktop environment (Hyprland, SDDM, Pipewire)";
 
   config = lib.mkIf config.roles.desktop.enable (lib.mkMerge [
@@ -28,7 +24,6 @@ in {
       home-manager.sharedModules = lib.optional (options ? stylix.image) ./home;
 
       environment.systemPackages = [
-        sddm-astronaut
         # Only the Breeze SDDM theme from plasma-desktop, without Plasma's apps and KCMs.
         # A real directory (not a symlink) so stylix's theme.conf.user can merge into it.
         (pkgs.runCommandLocal "sddm-theme-breeze" {} ''
@@ -114,18 +109,16 @@ in {
             # Themed by stylix's sddm target (cursor, font, colours, wallpaper).
             theme = "breeze";
             # QML modules the Breeze theme imports; mirrors the plasma6 module.
-            extraPackages =
-              [sddm-astronaut]
-              ++ (with pkgs.kdePackages; [
-                breeze-icons
-                kirigami
-                libplasma
-                plasma-workspace
-                plasma5support
-                qt5compat
-                qtsvg
-                qtvirtualkeyboard
-              ]);
+            extraPackages = with pkgs.kdePackages; [
+              breeze-icons
+              kirigami
+              libplasma
+              plasma-workspace
+              plasma5support
+              qt5compat
+              qtsvg
+              qtvirtualkeyboard
+            ];
           };
         };
       };

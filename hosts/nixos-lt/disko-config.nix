@@ -1,5 +1,5 @@
 # disko configuration for nixos-lt
-{lib, ...}: {
+{...}: {
   disko.devices = {
     disk = {
       main = {

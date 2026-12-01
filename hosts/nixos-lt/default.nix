@@ -101,10 +101,6 @@
 
   sops = {
     secrets = {
-      host-secret = {
-        owner = "lucas";
-        mode = "0400";
-      };
       # Tunnel credentials JSON (services.cloudflare-tunnel).
       cloudflared-credentials = {
         mode = "0400";

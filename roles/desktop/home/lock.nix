@@ -1,8 +1,4 @@
-{
-  config,
-  lib,
-  ...
-}: let
+{config, ...}: let
   c = config.lib.stylix.colors;
 in {
   # Full custom lock styling below replaces stylix's default background.

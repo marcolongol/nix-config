@@ -4,7 +4,6 @@
     # (secrets/users/lucas.yaml).
     gnupg.home = "${config.home.homeDirectory}/.gnupg";
     secrets = {
-      user-secret = {};
       dockerhub-auth = {};
       github-pat = {};
       anthropic-api-key = {};

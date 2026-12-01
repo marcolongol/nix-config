@@ -1,8 +1,4 @@
-{
-  config,
-  lib,
-  ...
-}: {
+{...}: {
   stylix.targets.waybar = {
     addCss = false;
   };

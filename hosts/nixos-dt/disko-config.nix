@@ -4,7 +4,7 @@
 #
 # Run during install with:
 #   sudo disko --mode disko /root/nix-config/hosts/nixos-dt/disko-config.nix
-{lib, ...}: {
+{...}: {
   disko.devices = {
     disk.nixos-dt = {
       type = "disk";
