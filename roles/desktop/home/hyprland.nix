@@ -10,6 +10,8 @@
     if options ? programs.zen-browser
     then "zen-beta"
     else "chromium";
+  # The common profile sets TERMINAL; ghostty (enabled by this role) otherwise.
+  terminal = config.home.sessionVariables.TERMINAL or "ghostty";
 in {
   # uwsm doesn't source HM's session vars on its own, so the session would lose them (e.g. ~/.local/bin on PATH).
   xdg.configFile."uwsm/env".text = ''
@@ -88,7 +90,7 @@ in {
     };
     extraConfig = ''
       local mod = "SUPER"
-      local terminal = "ghostty"
+      local terminal = "${terminal}"
       local filemanager = "nautilus"
       local browser = "${browser}"
       -- Apps go through uwsm so each gets its own systemd unit, not Hyprland's.
