@@ -11,7 +11,7 @@
     then "zen-beta"
     else "chromium";
 in {
-  # greetd starts uwsm without a login shell, so the session never sourced HM's vars (PATH lost ~/.local/bin).
+  # uwsm doesn't source HM's session vars on its own, so the session would lose them (e.g. ~/.local/bin on PATH).
   xdg.configFile."uwsm/env".text = ''
     . "${config.home.profileDirectory}/etc/profile.d/hm-session-vars.sh"
   '';
@@ -31,8 +31,7 @@ in {
     systemd.enable = false;
     plugins = [
       pkgs.hyprlandPlugins.hyprbars
-      # hyprspace doesn't build against hyprland 0.56; re-add with $mod+Tab and plugin.overview below once it does.
-      # pkgs.hyprlandPlugins.hyprspace
+      pkgs.hyprlandPlugins.hyprspace
     ];
     # Rendered as hl.config({...}); stylix merges its colors in here too.
     settings.config = {
@@ -66,16 +65,17 @@ in {
         };
       };
       plugin = {
-        # overview = {
-        #   centerAligned = true;
-        #   hideBackgroundLayers = false;
-        #   exitOnClick = true;
-        #   exitOnSwitch = true;
-        #   autoDrag = true;
-        #   gapsIn = 5;
-        #   gapsOut = 20;
-        #   bgCol = "rgb(1e1e2e)";
-        # };
+        overview = {
+          centerAligned = true;
+          hideBackgroundLayers = false;
+          exitOnClick = true;
+          exitOnSwitch = true;
+          autoDrag = true;
+          gapsIn = 5;
+          gapsOut = 20;
+          panelColor = "rgb(${c.base00})";
+          panelBorderColor = "rgb(${c.base0D})";
+        };
         hyprbars = {
           bar_height = 28;
           bar_color = "rgb(${c.base00})";
@@ -121,7 +121,7 @@ in {
       hl.bind(mod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
       hl.bind(mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
       hl.bind(mod .. " + space", hl.dsp.exec_cmd(menu))
-      -- hl.bind(mod .. " + Tab", hl.dsp.exec_cmd("hyprctl dispatch overview:toggle"))
+      hl.bind(mod .. " + Tab", function() hl.plugin.overview.toggle() end)
 
       local dirs = { h = "left", j = "down", k = "up", l = "right" }
       local resize = { h = { -20, 0 }, j = { 0, 20 }, k = { 0, -20 }, l = { 20, 0 } }
