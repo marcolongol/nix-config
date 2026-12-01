@@ -151,6 +151,7 @@ in {
       -- Workspace prev/next (also emitted by MX Master gesture button via logiops)
       hl.bind(mod .. " + CTRL + right", hl.dsp.focus({ workspace = "e+1" }))
       hl.bind(mod .. " + CTRL + left", hl.dsp.focus({ workspace = "e-1" }))
+      hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 
       hl.bind(mod .. " + comma", hl.dsp.focus({ monitor = "-1" }))
       hl.bind(mod .. " + period", hl.dsp.focus({ monitor = "+1" }))
