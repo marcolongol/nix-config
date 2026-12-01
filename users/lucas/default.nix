@@ -30,12 +30,6 @@
   ];
 
   programs = {
-    # vim-full with vim-sensible; also sets EDITOR
-    vim = {
-      enable = true;
-      defaultEditor = true;
-    };
-
     obsidian.enable = true;
 
     nixievim.ai.apiKeyFile = config.sops.secrets.anthropic-api-key.path;

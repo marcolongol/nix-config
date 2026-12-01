@@ -63,6 +63,7 @@
     (lib.optionalAttrs (options ? programs.nixievim) {
       programs.nixievim = {
         enable = true;
+        defaultEditor = true;
         neovide.enable = true;
       };
     })
