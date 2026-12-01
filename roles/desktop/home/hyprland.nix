@@ -4,6 +4,7 @@
   pkgs,
   ...
 }: let
+  c = config.lib.stylix.colors;
   # zen when its module is imported (browser.nix), else the chromium installed here.
   browser =
     if options ? programs.zen-browser
@@ -77,8 +78,8 @@ in {
         # };
         hyprbars = {
           bar_height = 28;
-          bar_color = "rgb(1e1e2e)";
-          "col.text" = "rgb(cdd6f4)";
+          bar_color = "rgb(${c.base00})";
+          "col.text" = "rgb(${c.base05})";
           bar_text_size = 11;
           bar_part_of_window = true;
           bar_precedence_over_border = true;
@@ -184,9 +185,9 @@ in {
       hl.layer_rule({ name = "blur-swaync-control-center", match = { namespace = "swaync-control-center" }, blur = true, ignore_alpha = 0.5 })
 
       -- Last so a hyprbars load failure only drops the buttons. Render right-to-left.
-      hl.plugin.hyprbars.add_button({ bg_color = "rgb(f38ba8)", fg_color = "rgb(1e1e2e)", size = 13, icon = "", action = "hyprctl dispatch 'hl.dsp.window.close()'" })
-      hl.plugin.hyprbars.add_button({ bg_color = "rgb(f9e2af)", fg_color = "rgb(1e1e2e)", size = 13, icon = "", action = [[hyprctl dispatch 'hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" })']] })
-      hl.plugin.hyprbars.add_button({ bg_color = "rgb(a6e3a1)", fg_color = "rgb(1e1e2e)", size = 13, icon = "", action = [[hyprctl dispatch 'hl.dsp.window.move({ workspace = "special:minimized", follow = false })']] })
+      hl.plugin.hyprbars.add_button({ bg_color = "rgb(${c.base08})", fg_color = "rgb(${c.base00})", size = 13, icon = "", action = "hyprctl dispatch 'hl.dsp.window.close()'" })
+      hl.plugin.hyprbars.add_button({ bg_color = "rgb(${c.base0A})", fg_color = "rgb(${c.base00})", size = 13, icon = "", action = [[hyprctl dispatch 'hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" })']] })
+      hl.plugin.hyprbars.add_button({ bg_color = "rgb(${c.base0B})", fg_color = "rgb(${c.base00})", size = 13, icon = "", action = [[hyprctl dispatch 'hl.dsp.window.move({ workspace = "special:minimized", follow = false })']] })
     '';
   };
 }
