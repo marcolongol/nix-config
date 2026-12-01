@@ -116,7 +116,11 @@
         enable = true;
         enableDefaultConfig = false;
         # extraConfig needs a default host block; merges with any the user adds.
-        settings."*" = {};
+        settings."*" = {
+          ServerAliveInterval = 60;
+          ServerAliveCountMax = 3;
+          Compression = true;
+        };
         extraConfig = ''
           AddKeysToAgent yes
         '';

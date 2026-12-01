@@ -22,6 +22,7 @@
       git = {
         enable = true;
         settings = {
+          init.defaultBranch = "main";
           pull.rebase = true;
 
           # Security & Performance

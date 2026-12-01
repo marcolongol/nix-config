@@ -12,6 +12,11 @@
       profiles.default.settings = {
         "dom.webgpu.enabled" = true;
         "gfx.webgpu.ignore-blocklist" = true;
+        # The role ships 1Password for logins.
+        "signon.rememberSignons" = false;
+        "devtools.cache.disabled" = true;
+        "devtools.webconsole.persistlog" = true;
+        "devtools.netmonitor.ui.default-raw-response" = true;
       };
       nativeMessagingHosts = [pkgs.firefoxpwa];
       policies = let
@@ -22,6 +27,9 @@
       in {
         ExtensionSettings = mkExtensionSettings {
           "{d7742d87-e61d-4b78-b8a1-b469842139fa}" = "vimium-ff";
+          "{d634138d-c276-4fc8-924b-40a0ea21d284}" = "1password-x-password-manager";
+          "{cf3dba12-a848-4f68-8e2d-f9fadc0721de}" = "google-lighthouse";
+          "extension@redux.devtools" = "reduxdevtools";
         };
       };
     };

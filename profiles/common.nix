@@ -31,6 +31,8 @@
         ".ssh"
       ];
 
+      home.sessionVariables.TERMINAL = lib.mkDefault "ghostty";
+
       xdg.enable = true;
       # XDG_DOWNLOAD_DIR etc., so apps agree on ~/Downloads, ~/Documents, ...
       xdg.userDirs = {
