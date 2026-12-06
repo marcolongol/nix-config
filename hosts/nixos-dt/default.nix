@@ -5,6 +5,15 @@
 }: {
   system.stateVersion = "26.05";
 
+  # Windows shares the ESP but never edits limine.conf.
+  boot.loader.limine.extraEntries = ''
+    /Windows
+      protocol: efi
+      path: boot():/EFI/Microsoft/Boot/bootmgfw.efi
+  '';
+
+  zramSwap.enable = true;
+
   imports = [
     ./disko-config.nix
     ./hardware-config.nix
