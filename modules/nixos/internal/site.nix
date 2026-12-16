@@ -142,7 +142,7 @@ in {
 
     (lib.mkIf config.roles.nfsClient.enable {
       roles.nfsClient = {
-        server = "10.0.0.4:/volume1";
+        server = "nas.marcolongo.dev:/volume1";
         shares = ["Backup" "Documents" "Downloads" "K8s" "Media" "Shared"];
       };
     })
