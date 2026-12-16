@@ -13,7 +13,7 @@ starting point of your own, use `nix flake init -t github:marcolongol/omninix`.
 |---|---|---|
 | `nixos-lt` | Laptop | common, laptop, desktop, gaming, docker, nfsClient, impermanent (with root wipe) |
 | `nixos-dt` | Desktop | common, desktop, gaming, docker, nfsClient, impermanent (with root wipe) |
-| `nixos-omen` | HP Omen 15 laptop, LUKS-encrypted | common, laptop, desktop, gaming, docker, nfsClient, impermanent |
+| `nixos-omen` | HP Omen 15 laptop, LUKS-encrypted | common, laptop, desktop, gaming, docker, nfsClient, homeVpn, impermanent |
 | `nixos-vm` | Throwaway VM for testing | common, desktop, nfsClient |
 | `nixos-wsl` | WSL distro, stock `nixos` user, no Home Manager | common |
 
@@ -103,6 +103,7 @@ it Waybar, Rofi, MangoHud and so on. There's no matching profile to keep in sync
 | `gaming` | Steam, Proton-GE, GameMode; home side: MangoHud, Discord |
 | `docker` | Docker daemon, k3d local DNS |
 | `nfsClient` | NFS automounts per active user |
+| `homeVpn` | WireGuard split tunnel home (`wg-quick-home`), started by hand |
 | `impermanent` | omninix's shipped role: `/persist` plus a btrfs root wipe on every boot |
 
 ### Profiles
@@ -158,6 +159,7 @@ omninix = {
 | `roles.common` | nothing; set your hostname, time zone and any extra ports yourself. comma is on if you import nix-index-database |
 | `roles.desktop` | stylix's NixOS module and `stylix.image`. zen is used if you import its HM module, chromium otherwise |
 | `roles.nfsClient` | `server` and `shares` |
+| `roles.homeVpn` | `address`, `endpoint`, `publicKey`, `allowedIPs`, and a runtime `privateKeyFile`; `dns` is optional |
 | `roles.gaming` | nothing (`openFirewall` opens Steam's ports) |
 | `roles.docker`, `roles.laptop` | nothing (laptop assumes Intel) |
 | `profiles.common` | nothing; nixievim if you import its HM module. Brings zsh, tmux, starship and the Nix tools |

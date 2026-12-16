@@ -146,5 +146,18 @@ in {
         shares = ["Backup" "Documents" "Downloads" "K8s" "Media" "Shared"];
       };
     })
+
+    # OPNsense WireGuard instance `Home`; each host needs a peer there and its key in secrets/<host>.yaml.
+    (lib.mkIf config.roles.homeVpn.enable {
+      roles.homeVpn = {
+        endpoint = "vpn.marcolongo.dev:51820";
+        publicKey = "TlPddlgpF7mKkdSjFcUNIuLHZSalvNFoTvZqYVq4vSQ=";
+        # Tunnel, LAN, ThinkCluster.
+        allowedIPs = ["10.200.0.0/24" "10.0.0.0/24" "10.0.10.0/23"];
+        dns = ["10.0.0.1"];
+        privateKeyFile = config.sops.secrets.wg-home-private-key.path;
+      };
+      sops.secrets.wg-home-private-key = {};
+    })
   ];
 }

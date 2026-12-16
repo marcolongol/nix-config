@@ -16,6 +16,11 @@
     laptop.enable = true;
     desktop.enable = true;
     nfsClient.enable = true;
+    # Peer `nixos-omen` on OPNsense.
+    homeVpn = {
+      enable = true;
+      address = "10.200.0.2/32";
+    };
     impermanent = {
       enable = true;
       persistCoredumps = true;
