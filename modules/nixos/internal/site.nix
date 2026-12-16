@@ -159,5 +159,15 @@ in {
       };
       sops.secrets.wg-home-private-key = {};
     })
+
+    # Harmony SASE DNATs all UDP/53 to its own proxy unless marked 0x81; exempt only the home resolvers while the tunnel is up.
+    (lib.mkIf (config.roles.homeVpn.enable && config.programs.harmony-sase.enable) (let
+      rule = op: dns: "${pkgs.iptables}/bin/iptables -t mangle ${op} OUTPUT -d ${dns} -p udp --dport 53 -j MARK --set-mark 0x81 || true";
+    in {
+      networking.wg-quick.interfaces.home = {
+        postUp = map (rule "-A") config.roles.homeVpn.dns;
+        preDown = map (rule "-D") config.roles.homeVpn.dns;
+      };
+    }))
   ];
 }
