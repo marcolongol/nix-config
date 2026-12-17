@@ -8,6 +8,11 @@
   programs.claude-code = {
     settings = {
       alwaysThinkingEnabled = true;
+      voice = {
+        enabled = true;
+        mode = "hold";
+        autoSubmit = true;
+      };
       outputStyle = "Concise"; # built-in
       statusLine = {
         type = "command";
