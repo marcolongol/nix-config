@@ -38,7 +38,7 @@
 in {
   options.shell.tmux = {
     enable = lib.mkEnableOption "tmux (vi keys, powerline status bar, resurrect/continuum)";
-    autoAttach = lib.mkEnableOption "attaching every interactive zsh to the tmux session `dev`";
+    autoAttach = lib.mkEnableOption "starting every interactive zsh in its own tmux session";
     weather = lib.mkOption {
       type = lib.types.nullOr (lib.types.submodule {
         options = {
@@ -117,9 +117,9 @@ in {
       };
 
       zsh.initContent = lib.mkIf cfg.autoAttach ''
-        # create/attach tmux session if not already inside one
+        # one session per terminal, killed when the terminal closes so they don't pile up
         if [ -z "$TMUX" ] && command -v tmux >/dev/null 2>&1; then
-            tmux attach -t dev || tmux new -s dev
+            tmux new-session \; set-option destroy-unattached on
         fi
       '';
     };
