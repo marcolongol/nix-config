@@ -7,7 +7,6 @@
   // comin deploys main as root: nothing merges without review.
   "automerge": false,
 
-
   // The nix preset turns on the nix manager and one weekly PR that bumps
   // every flake input.
 
