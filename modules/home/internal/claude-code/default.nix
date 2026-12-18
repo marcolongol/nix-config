@@ -46,7 +46,6 @@ in {
       rulesDir = ./rules;
       skills = {
         interview-me = ./skills/interview-me.md;
-        ticket = ./skills/ticket.md;
       };
       outputStyles = {
         caveman = ./output-styles/caveman.md;
