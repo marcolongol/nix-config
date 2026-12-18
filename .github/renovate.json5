@@ -6,10 +6,7 @@
   ],
   // comin deploys main as root: nothing merges without review.
   "automerge": false,
-  "platformAutomerge": false,
 
-  // Kept so the open dashboard issue stays in use.
-  "dependencyDashboardTitle": "Dependency Dashboard",
 
   // The nix preset turns on the nix manager and one weekly PR that bumps
   // every flake input.
@@ -26,26 +23,8 @@
       "minimumReleaseAge": "14 days",
     },
     {
-      "matchDepNames": ["renovate"],
-      "schedule": ["on the first day of the month"],
-    },
-    {
       "matchUpdateTypes": ["major"],
       "addLabels": ["major-update"],
     },
   ],
-
-  "customManagers": [
-    {
-      // Self-update the pinned Renovate version in the workflow.
-      "customType": "regex",
-      "managerFilePatterns": ["/^\\.github/workflows/renovate\\.ya?ml$/"],
-      "matchStrings": ["npx --yes renovate@(?<currentValue>\\d+\\.\\d+\\.\\d+)"],
-      "datasourceTemplate": "npm",
-      "depNameTemplate": "renovate",
-    },
-  ],
-
-  "prHourlyLimit": 0,
-  "prConcurrentLimit": 0,
 }
