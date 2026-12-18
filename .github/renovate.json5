@@ -1,14 +1,18 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended", ":semanticCommits"],
+  "extends": [
+    "github>marcolongol/renovate-config:default.json5",
+    "github>marcolongol/renovate-config:nix.json5",
+  ],
   // comin deploys main as root: nothing merges without review.
   "automerge": false,
   "platformAutomerge": false,
 
-  "nix": {"enabled": true},
+  // Kept so the open dashboard issue stays in use.
+  "dependencyDashboardTitle": "Dependency Dashboard",
 
-  // One weekly PR bumps every flake input.
-  "lockFileMaintenance": {"enabled": true},
+  // The nix preset turns on the nix manager and one weekly PR that bumps
+  // every flake input.
 
   "packageRules": [
     {
@@ -42,8 +46,6 @@
     },
   ],
 
-  "timezone": "America/New_York",
-  "labels": ["dependencies"],
   "prHourlyLimit": 0,
   "prConcurrentLimit": 0,
 }
