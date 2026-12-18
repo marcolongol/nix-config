@@ -1,74 +1,52 @@
 ---
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
+# Runs the shared Renovate workflow from marcolongol/renovate-config. Only the
+# triggers and the options below are specific to this repo.
 name: Renovate
+
 on:
   schedule:
-    # Run twice per week (Monday and Thursday at 6 AM UTC)
-    - cron: "0 6 * * 1,4"
+    # Off the top of the hour, when GitHub delays or drops scheduled runs
+    - cron: '23 * * * *'
+  # Run again as soon as the Renovate config changes
+  push:
+    branches: [main]
+    paths:
+      - '.github/renovate.json5'
   workflow_dispatch:
     inputs:
       dryRun:
-        description: "Run in dry-run mode"
+        description: Dry run (log what would change, push nothing)
         type: boolean
         default: false
-        required: false
       logLevel:
-        description: "Override default log level"
-        required: false
-        default: "info"
+        description: Log level
         type: choice
-        options:
-          - info
-          - debug
-          - trace
+        options: [info, debug, trace]
+        default: info
+      version:
+        description: Renovate version (empty for the shared default)
+        type: string
+        default: ''
+
+permissions: {}
+
+# Let a running Renovate finish instead of cancelling it mid-update
+concurrency:
+  group: renovate
+  cancel-in-progress: false
 
 jobs:
   renovate:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: 1password/load-secrets-action/configure@92467eb28f72e8255933372f1e0707c567ce2259 # v4
-        with:
-          # Secrets go to this step only, not the whole workflow's env.
-          connect-host: ${{ secrets.OP_CONNECT_HOST }}
-          connect-token: ${{ secrets.OP_CONNECT_TOKEN }}
-
-      - uses: 1password/load-secrets-action@92467eb28f72e8255933372f1e0707c567ce2259 # v4
-        id: op
-        with:
-          # Step outputs, not exported env: later steps (flake check, fmt,
-          # renovate) must not see the App's private key.
-          export-env: false
-        env:
-          BOT_APP_ID: op://homelab/GITHUB/GITHUB_APP_ID
-          BOT_APP_PRIVATE_KEY: op://homelab/GITHUB/GITHUB_APP_PRIVATE_KEY
-
-      - name: Generate Token
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
-        id: app-token
-        with:
-          app-id: "${{ steps.op.outputs.BOT_APP_ID }}"
-          private-key: "${{ steps.op.outputs.BOT_APP_PRIVATE_KEY }}"
-
-      - name: Checkout
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
-        with:
-          token: "${{ steps.app-token.outputs.token }}"
-
-      - name: Install Nix
-        uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32
-        with:
-          nix_path: nixpkgs=channel:nixos-unstable
-          extra_nix_config: |
-            access-tokens = github.com=${{ steps.app-token.outputs.token }}
-
-      - name: Run Renovate
-        run: npx --yes renovate@44.192.2
-        env:
-          LOG_LEVEL: ${{ inputs.logLevel || 'info' }}
-          RENOVATE_TOKEN: "${{ steps.app-token.outputs.token }}"
-          RENOVATE_CONFIG_FILE: .github/renovate.json5
-          RENOVATE_AUTODISCOVER: true
-          RENOVATE_AUTODISCOVER_FILTER: "${{ github.repository }}"
-          # Renovate takes extract|lookup|full; empty means a normal run.
-          RENOVATE_DRY_RUN: "${{ inputs.dryRun && 'full' || '' }}"
-          RENOVATE_INTERNAL_CHECKS_FILTER: strict
-          RENOVATE_PLATFORM_COMMIT: enabled
+    uses: marcolongol/renovate-config/.github/workflows/renovate.yaml@main
+    permissions:
+      contents: read
+    with:
+      dry-run: ${{ inputs.dryRun == true }}
+      log-level: ${{ inputs.logLevel || 'info' }}
+      version: ${{ inputs.version || '' }}
+      # Flakes: Renovate runs with Nix so flake.lock gets updated
+      nix: true
+    secrets:
+      OP_CONNECT_HOST: ${{ secrets.OP_CONNECT_HOST }}
+      OP_CONNECT_TOKEN: ${{ secrets.OP_CONNECT_TOKEN }}
