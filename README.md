@@ -1,5 +1,12 @@
 # nix-config
 
+[![CI](https://img.shields.io/github/actions/workflow/status/marcolongol/nix-config/check-flakes.yaml?branch=main&label=CI&style=flat-square)](https://github.com/marcolongol/nix-config/actions/workflows/check-flakes.yaml?query=branch%3Amain)
+[![License](https://img.shields.io/github/license/marcolongol/nix-config?style=flat-square)](LICENSE)
+[![Renovate](https://img.shields.io/badge/renovate-enabled-brightgreen?logo=renovatebot&style=flat-square)](https://github.com/marcolongol/nix-config/issues/49)
+<br>
+[![Built with Nix](https://img.shields.io/badge/built%20with-Nix-5277C3?logo=nixos&logoColor=white&style=flat-square)](https://nixos.org)
+[![nixpkgs](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmarcolongol%2Fnix-config%2Fmain%2Fflake.lock&query=%24.nodes.nixpkgs.original.ref&label=nixpkgs&logo=nixos&logoColor=white&color=5277C3&style=flat-square)](flake.nix)
+
 My NixOS machines and Home Manager setup, as one flake. It's built on
 [omninix](https://github.com/marcolongol/omninix), which discovers the directories
 below and wires hosts, users, secrets and impermanence together.
