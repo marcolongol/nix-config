@@ -13,13 +13,13 @@ jobs:
   check_flakes:
     runs-on: ubuntu-latest
     steps:
-      - uses: 1password/load-secrets-action/configure@eb2efd0703da22a93c467f2d1ffbb6826c11e19c  # v4
+      - uses: 1password/load-secrets-action/configure@55bb48c218ea7595f76ba4566718d9d09d9ab9c8  # v5
         with:
           # Secrets go to this step only, not the whole workflow's env.
           connect-host: ${{ secrets.OP_CONNECT_HOST }}
           connect-token: ${{ secrets.OP_CONNECT_TOKEN }}
 
-      - uses: 1password/load-secrets-action@eb2efd0703da22a93c467f2d1ffbb6826c11e19c  # v4
+      - uses: 1password/load-secrets-action@55bb48c218ea7595f76ba4566718d9d09d9ab9c8  # v5
         id: op
         with:
           # Step outputs, not exported env: later steps (flake check, fmt,
