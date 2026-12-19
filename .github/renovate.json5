@@ -1,8 +1,8 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "github>marcolongol/renovate-config:default.json5",
-    "github>marcolongol/renovate-config:nix.json5",
+    "github>marcolongol/.github:default.json5",
+    "github>marcolongol/.github:nix.json5",
   ],
   // comin deploys main as root: nothing merges without review.
   "automerge": false,
