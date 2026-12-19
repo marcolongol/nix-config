@@ -18,7 +18,10 @@
       "enabled": false,
     },
     {
+      // Our own shared config (marcolongol/.github) is never held back; the
+      // shared preset can't exempt it because this rule comes after it.
       "matchManagers": ["github-actions", "npm", "custom.regex"],
+      "matchDepNames": ["!marcolongol/.github", "!marcolongol/renovate-config"],
       "minimumReleaseAge": "14 days",
     },
     {
