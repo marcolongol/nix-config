@@ -1,5 +1,5 @@
 ---
-name: Check Flakes
+name: CI
 on:
   pull_request:
     branches:
@@ -55,4 +55,23 @@ jobs:
         run: |
           for u in $(nix eval --json .#homeConfigurations --apply builtins.attrNames | jq -r '.[]'); do
             nix eval --raw ".#homeConfigurations.$u.activationPackage.drvPath"
+          done
+
+  # The one check the main ruleset requires. It passes only when every job
+  # above passed, so adding or renaming a job never needs a ruleset change.
+  check:
+    name: Check
+    if: always()
+    needs: [check_flakes]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: All jobs passed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "Results: $RESULTS"
+          for result in $RESULTS; do
+            [ "$result" = success ] || exit 1
           done
