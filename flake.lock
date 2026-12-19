@@ -592,15 +592,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1795200243,
-        "narHash": "sha256-6YzirZTJweDdb1IPxM4sFpnycncy1nWj5ZWjO4U3Vjg=",
+        "lastModified": 1797706881,
+        "narHash": "sha256-wcoyQl0/bBtNihF3T+Ak2Ok8Dzzvs+cJCjw+WbyB1yA=",
         "owner": "marcolongol",
         "repo": "omninix",
-        "rev": "7068e4e08ad15a1033faf5178da22ce4b4914899",
+        "rev": "e04fde0d0838231844a41cf5ed4ec171edf2e435",
         "type": "github"
       },
       "original": {
         "owner": "marcolongol",
+        "ref": "release-26.11",
         "repo": "omninix",
         "type": "github"
       }
