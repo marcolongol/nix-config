@@ -132,22 +132,6 @@
         "type": "github"
       }
     },
-    "claudecode-nvim": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1797254578,
-        "narHash": "sha256-C1+bHQNf7B3KCSKtLM85ddEwqdh6rUzY6a8cAQjjKA8=",
-        "owner": "coder",
-        "repo": "claudecode.nvim",
-        "rev": "6e5a93b546e0df31ef7f1655b7250d85db497c0a",
-        "type": "github"
-      },
-      "original": {
-        "owner": "coder",
-        "repo": "claudecode.nvim",
-        "type": "github"
-      }
-    },
     "comin": {
       "inputs": {
         "flake-compat": "flake-compat",
@@ -419,7 +403,7 @@
     },
     "nixievim": {
       "inputs": {
-        "claudecode-nvim": "claudecode-nvim",
+        "claudecode-nvim": [],
         "flake-parts": "flake-parts_2",
         "nixpkgs": [
           "nixpkgs"
@@ -429,11 +413,11 @@
         "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1797269932,
-        "narHash": "sha256-ddeG1+N7STy11GLlJqj9bl81CKsDOKXRW1P+3aQxcdY=",
+        "lastModified": 1797828948,
+        "narHash": "sha256-s4HWoWWdMxoHBEri35XOTfNmOrjKhLjZymcgVO7oY1k=",
         "owner": "marcolongol",
         "repo": "nixievim",
-        "rev": "150ef3da2373559da6c646bc563e8b8d24a2aed2",
+        "rev": "1a283262003d206c457d5feb8ea8b392985f0225",
         "type": "github"
       },
       "original": {

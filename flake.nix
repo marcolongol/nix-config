@@ -71,6 +71,7 @@
     nixievim = {
       url = "github:marcolongol/nixievim";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.claudecode-nvim.follows = "";
     };
 
     nixos-hardware = {
