@@ -12,6 +12,8 @@
 - Use **context7** as first source for library/framework documentation — never guess at APIs when docs are available
 - Use **GitHub** MCP for issue context, PR history, and code search before making assumptions
 - Use **chrome-devtools** MCP for any web testing, screenshots, or Lighthouse audits
+- Use **kubernetes** MCP to inspect clusters (pods, logs, events, resources) before shelling out to kubectl; it is read-only, so changes still go through kubectl
+- Use **docker** MCP for local containers, images, volumes and networks; confirm before removing anything
 
 ## Before starting any task
 - Scan the available skills, agents, and MCP tools (including deferred ones) for a match to the task; if one fits, use it instead of doing the work by hand

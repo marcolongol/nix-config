@@ -35,6 +35,18 @@
         ];
       };
 
+      # Uses current kubeconfig context; read-only so it can't mutate clusters
+      kubernetes = {
+        command = "${pkgs.nodejs}/bin/npx";
+        args = ["-y" "kubernetes-mcp-server@0.2.0" "--read-only"];
+      };
+
+      # Talks to the local docker socket (DOCKER_HOST if set)
+      docker = {
+        command = "${pkgs.uv}/bin/uvx";
+        args = ["mcp-server-docker@0.3.0"];
+      };
+
       mcp-nixos = {
         command = "${lib.getExe pkgs.mcp-nixos}";
       };
