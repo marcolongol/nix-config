@@ -8,6 +8,7 @@
   programs.claude-code = {
     settings = {
       alwaysThinkingEnabled = true;
+      theme = "dark-ansi"; # uses the terminal palette, which stylix themes
       voice = {
         enabled = true;
         mode = "hold";
