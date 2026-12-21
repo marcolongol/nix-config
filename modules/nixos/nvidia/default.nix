@@ -6,7 +6,8 @@
   pkgs,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.hardware.nvidia-custom;
 in {
   options.hardware.nvidia-custom = {

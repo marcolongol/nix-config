@@ -16,13 +16,14 @@
     });
 
     # SDDM reads <FacesDir>/<user>.face.icon; FacesDir is /run/current-system/sw/share/sddm/faces.
-    environment.systemPackages = lib.concatMap (userName: let
-      avatar = inputs.self + "/users/${userName}/avatar.png";
-    in
-      lib.optional (builtins.pathExists avatar) (pkgs.runCommandLocal "sddm-face-${userName}" {} ''
-        install -Dm644 ${avatar} $out/share/sddm/faces/${userName}.face.icon
-      ''))
-    config.omninix.activeUsers;
+    environment.systemPackages =
+      lib.concatMap (userName: let
+        avatar = inputs.self + "/users/${userName}/avatar.png";
+      in
+        lib.optional (builtins.pathExists avatar) (pkgs.runCommandLocal "sddm-face-${userName}" {} ''
+          install -Dm644 ${avatar} $out/share/sddm/faces/${userName}.face.icon
+        ''))
+      config.omninix.activeUsers;
 
     # GPG auth subkey on YubiKey via pam_ssh_agent_auth, checked against authorized_keys.d; password is fallback.
     security.pam.sshAgentAuth.enable = true;

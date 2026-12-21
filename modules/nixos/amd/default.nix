@@ -6,7 +6,8 @@
   pkgs,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.hardware.amd-custom;
 in {
   options.hardware.amd-custom = {
