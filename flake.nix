@@ -71,7 +71,6 @@
     nixievim = {
       url = "github:marcolongol/nixievim";
       inputs.nixpkgs.follows = "nixpkgs";
-      inputs.claudecode-nvim.follows = "";
     };
 
     nixos-hardware = {
@@ -137,6 +136,10 @@
         # Picked by name, so roles omninix adds later don't appear here unasked.
         extraRoles = {
           impermanent = omninix.roles.impermanent;
+        };
+        # comin's module reads pkgs.comin, which nixpkgs doesn't ship.
+        extraOverlays = {
+          comin = inputs.comin.overlays.default;
         };
         # Third-party modules, imported into every host / every user. They're
         # inert until configured.
