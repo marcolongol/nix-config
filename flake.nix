@@ -137,9 +137,11 @@
         extraRoles = {
           impermanent = omninix.roles.impermanent;
         };
-        # comin's module reads pkgs.comin, which nixpkgs doesn't ship.
+        # comin's and nixievim's modules read pkgs.comin and pkgs.nixievim,
+        # which nixpkgs doesn't ship.
         extraOverlays = {
           comin = inputs.comin.overlays.default;
+          nixievim = inputs.nixievim.overlays.packages;
         };
         # Third-party modules, imported into every host / every user. They're
         # inert until configured.
@@ -151,7 +153,7 @@
           nix-index = inputs.nix-index-database.nixosModules.nix-index;
         };
         extraHomeModules = {
-          nixievim = inputs.nixievim.homeManagerModules.default;
+          nixievim = inputs.nixievim.homeModules.default;
           zen-browser = inputs.zen-browser.homeModules.beta;
         };
       };
