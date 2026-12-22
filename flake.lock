@@ -84,6 +84,18 @@
         "type": "github"
       }
     },
+    "claude-code-manifest": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-bW9jMw4NuFt3/dlz/i8Nfn4pkwV/rVPvkdY/84muMYQ=",
+        "type": "file",
+        "url": "https://downloads.claude.ai/claude-code-releases/2.1.356/manifest.zst.json"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://downloads.claude.ai/claude-code-releases/2.1.356/manifest.zst.json"
+      }
+    },
     "claude-plugins-official": {
       "flake": false,
       "locked": {
@@ -639,6 +651,7 @@
     "root": {
       "inputs": {
         "claude-angular-skills": "claude-angular-skills",
+        "claude-code-manifest": "claude-code-manifest",
         "claude-plugins-official": "claude-plugins-official",
         "claude-ponytail": "claude-ponytail",
         "claude-ui-ux-pro-max": "claude-ui-ux-pro-max",

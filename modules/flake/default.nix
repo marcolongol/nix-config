@@ -2,5 +2,7 @@
 {
   perSystem = {pkgs, ...}: {
     formatter = pkgs.alejandra;
+    # Overlays aren't exported as packages; this makes `nix profile install .#claude-code` work.
+    packages.claude-code = pkgs.claude-code;
   };
 }

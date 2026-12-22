@@ -109,6 +109,12 @@
       url = "github:nextlevelbuilder/ui-ux-pro-max-skill";
       flake = false;
     };
+
+    # Renovate bumps the version (npm datasource) and re-locks; drop once nixpkgs keeps up.
+    claude-code-manifest = {
+      url = "file+https://downloads.claude.ai/claude-code-releases/2.1.356/manifest.zst.json";
+      flake = false;
+    };
   };
 
   outputs = {

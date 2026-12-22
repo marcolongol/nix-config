@@ -10,6 +10,17 @@
   // The nix preset turns on the nix manager and one weekly PR that bumps
   // every flake input.
 
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "claude-code release manifest in flake.nix",
+      "managerFilePatterns": ["/^flake\\.nix$/"],
+      "matchStrings": ["claude-code-releases/(?<currentValue>[^/]+)/manifest"],
+      "depNameTemplate": "@anthropic-ai/claude-code",
+      "datasourceTemplate": "npm",
+    },
+  ],
+
   "packageRules": [
     {
       // Per-input PRs duplicate lockFileMaintenance; omninix keeps its own.
@@ -23,6 +34,16 @@
       "matchManagers": ["github-actions", "npm", "custom.regex"],
       "matchDepNames": ["!marcolongol/.github", "!marcolongol/renovate-config"],
       "minimumReleaseAge": "14 days",
+    },
+    {
+      // Wanted as soon as it ships; the PR re-locks the manifest's hash.
+      "matchDepNames": ["@anthropic-ai/claude-code"],
+      "minimumReleaseAge": null,
+      "postUpgradeTasks": {
+        "commands": ["nix flake lock"],
+        "fileFilters": ["flake.lock"],
+        "executionMode": "update",
+      },
     },
     {
       "matchUpdateTypes": ["major"],
