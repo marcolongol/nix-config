@@ -112,8 +112,7 @@ in {
       "L+ /usr/sbin/iptables - - - - ${lib.getExe' pkgs.iptables "iptables"}"
       "L+ /usr/sbin/ip6tables - - - - ${lib.getExe' pkgs.iptables "ip6tables"}"
 
-      # Bundled wg-quick and helpers use #!/bin/bash.
-      "L+ /bin/bash - - - - ${lib.getExe pkgs.bash}"
+      # Bundled wg-quick and helpers use #!/bin/bash; /bin links to usr/bin.
       "L+ /usr/bin/bash - - - - ${lib.getExe pkgs.bash}"
 
       # EnvironmentFile dir; 0700 because helper.env may hold secrets.
