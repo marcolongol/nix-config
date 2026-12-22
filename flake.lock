@@ -426,14 +426,15 @@
         ],
         "nixvim": "nixvim",
         "nvim-sops": "nvim-sops",
+        "omninix": "omninix",
         "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1797879795,
-        "narHash": "sha256-/HpDnTE892jUfUZ5ivAr1iq5Sa8bMM97O9KUo1hXEJw=",
+        "lastModified": 1797970991,
+        "narHash": "sha256-1ZfzHqU09W2X8fCzQC7U2N1g9H0D9L6IVIdYu5LRgvA=",
         "owner": "marcolongol",
         "repo": "nixievim",
-        "rev": "38068d068febcee903931e5353b0d4e13ec890c2",
+        "rev": "605ce3d91346f06074b6190170754a6168b72639",
         "type": "github"
       },
       "original": {
@@ -582,6 +583,35 @@
     "omninix": {
       "inputs": {
         "flake-parts": [
+          "nixievim",
+          "flake-parts"
+        ],
+        "nixpkgs": [
+          "nixievim",
+          "nixpkgs"
+        ],
+        "systems": [
+          "nixievim",
+          "systems"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797969509,
+        "narHash": "sha256-S3Fx8/UBIlLmwS829M2E5uc6PAZZzor55LJxuLl74Fc=",
+        "owner": "marcolongol",
+        "repo": "omninix",
+        "rev": "495b3a31972850b4be8fe8f54529313277fe957d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "marcolongol",
+        "repo": "omninix",
+        "type": "github"
+      }
+    },
+    "omninix_2": {
+      "inputs": {
+        "flake-parts": [
           "flake-parts"
         ],
         "nixpkgs": [
@@ -622,7 +652,7 @@
         "nixos-hardware": "nixos-hardware",
         "nixos-wsl": "nixos-wsl",
         "nixpkgs": "nixpkgs",
-        "omninix": "omninix",
+        "omninix": "omninix_2",
         "sops-nix": "sops-nix",
         "stylix": "stylix",
         "systems": "systems_4",
