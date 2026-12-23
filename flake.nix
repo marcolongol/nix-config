@@ -137,11 +137,14 @@
         homeModulesDir = ./modules/home;
         overlaysDir = ./overlays;
         packagesDir = ./packages;
-        secretsPath = ./secrets;
         allowUnfree = true;
         # Picked by name, so roles omninix adds later don't appear here unasked.
         extraRoles = {
           impermanent = omninix.roles.impermanent;
+          sops = omninix.roles.sops;
+        };
+        extraProfiles = {
+          sops = omninix.profiles.sops;
         };
         # comin's and nixievim's modules read pkgs.comin and pkgs.nixievim,
         # which nixpkgs doesn't ship.
@@ -157,10 +160,12 @@
           stylix = inputs.stylix.nixosModules.stylix;
           comin = inputs.comin.nixosModules.comin;
           nix-index = inputs.nix-index-database.nixosModules.nix-index;
+          sops = inputs.sops-nix.nixosModules.sops;
         };
         extraHomeModules = {
           nixievim = inputs.nixievim.homeModules.default;
           zen-browser = inputs.zen-browser.homeModules.beta;
+          sops = inputs.sops-nix.homeManagerModules.sops;
         };
       };
     };

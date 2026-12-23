@@ -24,9 +24,8 @@
     smartd.enable = lib.mkForce false;
   };
 
-  # No host age key until first boot; re-enable once added to .sops.yaml.
-  sops.secrets = lib.mkForce {};
-  sops.defaultSopsFile = lib.mkForce "/dev/null";
+  # No host age key until first boot; remove once it's in .sops.yaml.
+  roles.sops.enable = false;
 
   # Stylix has no default base16 scheme; eval fails without disabling it.
   stylix.enable = false;

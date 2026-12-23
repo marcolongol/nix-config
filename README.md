@@ -112,6 +112,7 @@ it Waybar, Rofi, MangoHud and so on. There's no matching profile to keep in sync
 | `nfsClient` | NFS automounts per active user |
 | `homeVpn` | WireGuard split tunnel home (`wg-quick-home`), started by hand |
 | `impermanent` | omninix's shipped role: `/persist` plus a btrfs root wipe on every boot |
+| `sops` | omninix's shipped role: secrets from `<host>.yaml` and `shared.yaml` |
 
 ### Profiles
 
@@ -120,6 +121,7 @@ it Waybar, Rofi, MangoHud and so on. There's no matching profile to keep in sync
 | `common` | everyday tools: nixievim, ghostty, btop, user sops |
 | `developer` | git, direnv, Kubernetes tooling, lazygit/lazydocker, claude-code |
 | `worker` | work apps (Remmina, Webex, LibreOffice, …) |
+| `sops` | omninix's shipped profile: a user's secrets from `users/<user>.yaml` |
 
 ## Reuse my roles ♻️
 
@@ -187,7 +189,9 @@ support (2026-11-03 or later).
 
 ## Secrets 🔐
 
-sops-nix, wired by omninix from `secrets/`:
+sops-nix, using the files in `secrets/`. omninix's shipped `sops` role and profile
+pick them up by name; `modules/nixos/internal/secrets.nix` turns the role on and sets
+the login password:
 
 | File | Decrypted by | Holds |
 |---|---|---|

@@ -1,7 +1,12 @@
 {config, ...}: {
+  # Default sops file: secrets/users/lucas.yaml.
+  profiles.sops = {
+    enable = true;
+    dir = ../../secrets;
+  };
+
   sops = {
-    # Decrypt with the YubiKey's GPG key; the file is omninix's default
-    # (secrets/users/lucas.yaml).
+    # Decrypt with the YubiKey's GPG key.
     gnupg.home = "${config.home.homeDirectory}/.gnupg";
     secrets = {
       dockerhub-auth = {};

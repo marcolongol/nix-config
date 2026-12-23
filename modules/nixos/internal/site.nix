@@ -58,8 +58,6 @@ in {
       # Last deployed commit: comin's guard against rollbacks and rewritten
       # history, which the root wipe would otherwise reset on every boot.
       omninix.persistence.directories = ["/var/lib/comin"];
-
-      # Key paths, the host file and shared.yaml's secrets come from omninix.
     })
 
     (lib.mkIf config.roles.desktop.enable {
