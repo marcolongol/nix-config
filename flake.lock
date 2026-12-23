@@ -87,13 +87,13 @@
     "claude-code-manifest": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-bW9jMw4NuFt3/dlz/i8Nfn4pkwV/rVPvkdY/84muMYQ=",
+        "narHash": "sha256-ViUc25g9RzxHmanTGIbI9saxqOVRR5faZJXbFKqh5Q8=",
         "type": "file",
-        "url": "https://downloads.claude.ai/claude-code-releases/2.1.356/manifest.zst.json"
+        "url": "https://downloads.claude.ai/claude-code-releases/2.1.357/manifest.zst.json"
       },
       "original": {
         "type": "file",
-        "url": "https://downloads.claude.ai/claude-code-releases/2.1.356/manifest.zst.json"
+        "url": "https://downloads.claude.ai/claude-code-releases/2.1.357/manifest.zst.json"
       }
     },
     "claude-plugins-official": {
