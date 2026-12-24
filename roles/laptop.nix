@@ -44,13 +44,15 @@
     };
 
     # upower only acts at percentageAction; poweralertd turns warning levels into notifications.
-    home-manager.users = lib.genAttrs config.omninix.activeUsers (_: {
-      services.poweralertd = {
-        enable = true;
-        # -i line-power: ACAD alerts duplicate battery ones. -s: no state replay at login.
-        extraArgs = ["-s" "-i" "line-power"];
-      };
-    });
+    home-manager.sharedModules = [
+      {
+        services.poweralertd = {
+          enable = true;
+          # -i line-power: ACAD alerts duplicate battery ones. -s: no state replay at login.
+          extraArgs = ["-s" "-i" "line-power"];
+        };
+      }
+    ];
 
     # btusb enables runtime PM at probe; TLP's exclusion doesn't revert it.
     boot.extraModprobeConfig = "options btusb enable_autosuspend=0";

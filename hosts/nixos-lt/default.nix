@@ -1,8 +1,4 @@
-{
-  config,
-  lib,
-  ...
-}: {
+{config, ...}: {
   system.stateVersion = "26.05";
 
   imports = [
@@ -71,26 +67,28 @@
   # eDP-1: Chimei Innolux 1920x1080, built-in display, max refresh 144Hz, primary
   # ASUS VG278 1920x1080@144, secondary via HP USB-C dock DisplayPort, positioned to the left
   # Matched by description: the dock renumbers connectors per port (DP-2 was the dock HDMI path, DP-3 is DP)
-  home-manager.users = lib.genAttrs config.omninix.activeUsers (_: {
-    wayland.windowManager.hyprland.settings = let
-      vg278 = "desc:ASUSTek COMPUTER INC VG278 J5LMQS064651";
-    in {
-      monitor = [
-        {
-          output = vg278;
-          mode = "1920x1080@144";
-          position = "0x0";
-          scale = 1;
-        }
-        {
-          output = "eDP-1";
-          mode = "1920x1080@144";
-          position = "1920x0";
-          scale = 1;
-        }
-      ];
-    };
-  });
+  home-manager.sharedModules = [
+    {
+      wayland.windowManager.hyprland.settings = let
+        vg278 = "desc:ASUSTek COMPUTER INC VG278 J5LMQS064651";
+      in {
+        monitor = [
+          {
+            output = vg278;
+            mode = "1920x1080@144";
+            position = "0x0";
+            scale = 1;
+          }
+          {
+            output = "eDP-1";
+            mode = "1920x1080@144";
+            position = "1920x0";
+            scale = 1;
+          }
+        ];
+      };
+    }
+  ];
 
   sops = {
     secrets = {

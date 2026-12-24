@@ -96,9 +96,10 @@ Each role and profile declares its own `enable` option, so a typo fails the buil
 `nix eval .#nixosConfigurations.nixos-dt.config.roles.docker.enable` tells you what's
 on.
 
-**Roles with a user side.** `desktop` and `gaming` ship their Home Manager half
-through `home-manager.sharedModules`. Enabling the role on a host gives every user on
-it Waybar, Rofi, MangoHud and so on. There's no matching profile to keep in sync.
+**Roles with a user side.** `desktop`, `gaming`, `laptop` and `syncthing` ship their Home
+Manager half through `home-manager.sharedModules`. Enabling the role on a host gives every
+user on it Waybar, Rofi, MangoHud and so on. There's no matching profile to keep in sync.
+Hosts set their monitor layout the same way.
 
 ### Roles
 
@@ -106,7 +107,7 @@ it Waybar, Rofi, MangoHud and so on. There's no matching profile to keep in sync
 |---|---|
 | `common` | base system: nix settings, SSH, networking, comin GitOps, shared secrets |
 | `desktop` | Hyprland (UWSM), SDDM, Pipewire, Stylix; home side: Waybar, Rofi, Zen, scripts |
-| `laptop` | power management |
+| `laptop` | power management; home side: battery alerts |
 | `gaming` | Steam, Proton-GE, GameMode; home side: MangoHud, Discord |
 | `docker` | Docker daemon, k3d local DNS |
 | `nfsClient` | NFS automounts per active user |
