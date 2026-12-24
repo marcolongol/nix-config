@@ -18,9 +18,9 @@ starting point of your own, use `nix flake init -t github:marcolongol/omninix`.
 
 | Host | What it is | Roles |
 |---|---|---|
-| `nixos-lt` | Laptop | common, laptop, desktop, gaming, docker, nfsClient, impermanent (with root wipe) |
-| `nixos-dt` | Desktop | common, desktop, gaming, docker, nfsClient, impermanent (with root wipe) |
-| `nixos-omen` | HP Omen 15 laptop, LUKS-encrypted | common, laptop, desktop, gaming, docker, nfsClient, homeVpn, impermanent |
+| `nixos-lt` | Laptop | common, laptop, desktop, gaming, docker, nfsClient, syncthing, impermanent (with root wipe) |
+| `nixos-dt` | Desktop | common, desktop, gaming, docker, nfsClient, syncthing, impermanent (with root wipe) |
+| `nixos-omen` | HP Omen 15 laptop, LUKS-encrypted | common, laptop, desktop, gaming, docker, nfsClient, syncthing, homeVpn, impermanent |
 | `nixos-vm` | Throwaway VM for testing | common, desktop, nfsClient |
 | `nixos-wsl` | WSL distro, stock `nixos` user, no Home Manager | common |
 
@@ -110,6 +110,7 @@ it Waybar, Rofi, MangoHud and so on. There's no matching profile to keep in sync
 | `gaming` | Steam, Proton-GE, GameMode; home side: MangoHud, Discord |
 | `docker` | Docker daemon, k3d local DNS |
 | `nfsClient` | NFS automounts per active user |
+| `syncthing` | Syncs home folders through an always-on hub |
 | `homeVpn` | WireGuard split tunnel home (`wg-quick-home`), started by hand |
 | `impermanent` | omninix's shipped role: `/persist` plus a btrfs root wipe on every boot |
 | `sops` | omninix's shipped role: secrets from `<host>.yaml` and `shared.yaml` |

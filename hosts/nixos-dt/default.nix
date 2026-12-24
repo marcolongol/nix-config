@@ -23,6 +23,7 @@
     common.enable = true;
     desktop.enable = true;
     nfsClient.enable = true;
+    syncthing.enable = true;
     impermanent = {
       enable = true;
       persistCoredumps = true;

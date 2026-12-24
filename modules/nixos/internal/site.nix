@@ -141,7 +141,18 @@ in {
     (lib.mkIf config.roles.nfsClient.enable {
       roles.nfsClient = {
         server = "nas.marcolongo.dev:/volume1";
-        shares = ["Backup" "Documents" "Downloads" "K8s" "Media" "Shared"];
+        shares = ["Documents" "Media" "Shared"];
+      };
+    })
+
+    # Syncthing in the homelab cluster; a new host is approved once at syncthing.marcolongo.dev.
+    (lib.mkIf config.roles.syncthing.enable {
+      roles.syncthing = {
+        hub = {
+          id = "KBEQPFR-MIKC2CY-GK4BNIU-CFEI2K7-ZJYGLLF-XPBX67Y-HLEIRAZ-AX5JDAE";
+          addresses = ["tcp://10.0.11.206:22000" "quic://10.0.11.206:22000" "dynamic"];
+        };
+        folders = ["Sync"];
       };
     })
 

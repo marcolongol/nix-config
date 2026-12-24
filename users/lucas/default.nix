@@ -47,6 +47,7 @@
       ".config/spotify"
       ".local/share/QGIS"
       ".local/share/TelegramDesktop"
+      "Downloads"
       "Personal"
       "Pictures"
       "Work"

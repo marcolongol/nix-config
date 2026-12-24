@@ -16,6 +16,7 @@
     laptop.enable = true;
     desktop.enable = true;
     nfsClient.enable = true;
+    syncthing.enable = true;
     # Peer `nixos-omen` on OPNsense.
     homeVpn = {
       enable = true;
