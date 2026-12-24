@@ -150,7 +150,7 @@ in {
       roles.syncthing = {
         hub = {
           id = "KBEQPFR-MIKC2CY-GK4BNIU-CFEI2K7-ZJYGLLF-XPBX67Y-HLEIRAZ-AX5JDAE";
-          addresses = ["tcp://10.0.11.206:22000" "quic://10.0.11.206:22000" "dynamic"];
+          addresses = ["tcp://sync.marcolongo.dev:22000" "quic://sync.marcolongo.dev:22000" "dynamic"];
         };
         folders = ["Sync"];
       };
