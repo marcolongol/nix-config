@@ -112,7 +112,7 @@
 
     # Renovate bumps the version (npm datasource) and re-locks; drop once nixpkgs keeps up.
     claude-code-manifest = {
-      url = "file+https://downloads.claude.ai/claude-code-releases/2.1.357/manifest.zst.json";
+      url = "file+https://downloads.claude.ai/claude-code-releases/2.1.358/manifest.zst.json";
       flake = false;
     };
   };
