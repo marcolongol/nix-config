@@ -14,6 +14,7 @@
       nix-direnv.enable = true;
     };
 
-    omninix.persistence.directories = [".config/direnv"];
+    # `direnv allow` approvals.
+    omninix.persistence.directories = [".local/share/direnv"];
   };
 }
