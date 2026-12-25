@@ -1,4 +1,4 @@
-# Hostname, time zone, deploy (comin), extra open ports and shared secrets are
+# Hostname, time zone, extra open ports and shared secrets are
 # per-site: set them in your own config (this flake: its internal site module).
 {
   config,

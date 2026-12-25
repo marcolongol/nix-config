@@ -7,6 +7,7 @@
 
   roles = {
     common.enable = true;
+    comin.enable = true;
     nfsClient.enable = true;
     desktop.enable = true;
   };

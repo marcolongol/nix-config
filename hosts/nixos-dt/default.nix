@@ -17,6 +17,10 @@
 
   roles = {
     common.enable = true;
+    comin = {
+      enable = true;
+      metrics.enable = true;
+    };
     desktop.enable = true;
     nfsClient.enable = true;
     syncthing.enable = true;

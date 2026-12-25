@@ -8,6 +8,10 @@
 
   roles = {
     common.enable = true;
+    comin = {
+      enable = true;
+      metrics.enable = true;
+    };
     laptop.enable = true;
     desktop.enable = true;
     nfsClient.enable = true;

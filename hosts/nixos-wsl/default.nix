@@ -13,7 +13,10 @@
     defaultUser = "nixos";
   };
 
-  roles.common.enable = true;
+  roles = {
+    common.enable = true;
+    comin.enable = true;
+  };
 
   # WSL owns networking and resolv.conf; disk/firmware daemons have nothing to manage.
   networking.networkmanager.enable = lib.mkForce false;

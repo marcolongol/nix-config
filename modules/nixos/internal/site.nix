@@ -39,25 +39,6 @@ in {
       };
 
       programs.nh.flake = "/home/lucas/Personal/nix-config";
-
-      # GitOps: comin pulls main and switches this host, as root, so it only
-      # deploys commits signed by my YubiKey key.
-      services.comin = {
-        enable = true;
-        gpgPublicKeyPaths = ["${pkgs.writeText "lucas-gpg.asc" (import ../../../users/lucas/pubkeys.nix).gpg.publicKey}"];
-        remotes = [
-          {
-            name = "origin";
-            url = "https://github.com/marcolongol/nix-config";
-            branches.main.name = "main";
-            # No testing-<host> branch: pushing one would deploy it too.
-            branches.testing.name = "";
-          }
-        ];
-      };
-      # Last deployed commit: comin's guard against rollbacks and rewritten
-      # history, which the root wipe would otherwise reset on every boot.
-      omninix.persistence.directories = ["/var/lib/comin"];
     })
 
     (lib.mkIf config.roles.desktop.enable {
@@ -153,6 +134,15 @@ in {
           addresses = ["tcp://sync.marcolongo.dev:22000" "quic://sync.marcolongo.dev:22000" "dynamic"];
         };
         folders = ["Sync"];
+      };
+    })
+
+    # comin switches hosts as root, so it only deploys commits signed by my YubiKey key.
+    (lib.mkIf config.roles.comin.enable {
+      roles.comin = {
+        url = "https://github.com/marcolongol/nix-config";
+        gpgPublicKeyPaths = ["${pkgs.writeText "lucas-gpg.asc" (import ../../../users/lucas/pubkeys.nix).gpg.publicKey}"];
+        metrics.url = "https://metrics.marcolongo.dev/api/v1/write";
       };
     })
 

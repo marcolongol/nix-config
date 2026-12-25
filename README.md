@@ -18,11 +18,11 @@ starting point of your own, use `nix flake init -t github:marcolongol/omninix`.
 
 | Host | What it is | Roles |
 |---|---|---|
-| `nixos-lt` | Laptop | common, laptop, desktop, gaming, docker, nfsClient, syncthing, impermanent (with root wipe) |
-| `nixos-dt` | Desktop | common, desktop, gaming, docker, nfsClient, syncthing, impermanent (with root wipe) |
-| `nixos-omen` | HP Omen 15 laptop, LUKS-encrypted | common, laptop, desktop, gaming, docker, nfsClient, syncthing, homeVpn, impermanent |
-| `nixos-vm` | Throwaway VM for testing | common, desktop, nfsClient |
-| `nixos-wsl` | WSL distro, stock `nixos` user, no Home Manager | common |
+| `nixos-lt` | Laptop | common, comin, laptop, desktop, gaming, docker, nfsClient, syncthing, impermanent (with root wipe) |
+| `nixos-dt` | Desktop | common, comin, desktop, gaming, docker, nfsClient, syncthing, impermanent (with root wipe) |
+| `nixos-omen` | HP Omen 15 laptop, LUKS-encrypted | common, comin, laptop, desktop, gaming, docker, nfsClient, syncthing, homeVpn, impermanent |
+| `nixos-vm` | Throwaway VM for testing | common, comin, desktop, nfsClient |
+| `nixos-wsl` | WSL distro, stock `nixos` user, no Home Manager | common, comin |
 
 Home Manager also builds standalone for non-NixOS machines:
 `home-manager switch --flake .#lucas`.
@@ -105,7 +105,8 @@ Hosts set their monitor layout the same way.
 
 | Role | What it does |
 |---|---|
-| `common` | base system: nix settings, SSH, networking, comin GitOps, shared secrets |
+| `common` | base system: nix settings, SSH, networking, shared secrets |
+| `comin` | GitOps: pulls `main` and switches the host; optionally pushes its metrics to Prometheus |
 | `desktop` | Hyprland (UWSM), SDDM, Pipewire, Stylix; home side: Waybar, Rofi, Zen, scripts |
 | `laptop` | power management; home side: battery alerts |
 | `gaming` | Steam, Proton-GE, GameMode; home side: MangoHud, Discord |
