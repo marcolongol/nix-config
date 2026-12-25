@@ -90,7 +90,6 @@
       lazygit = {
         enable = true;
         settings = {
-          git.overrideGpg = true;
           git.diffRenderers = [
             {
               colorArg = "always";
