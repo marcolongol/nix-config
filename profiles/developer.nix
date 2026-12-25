@@ -53,6 +53,7 @@
       minijinja
       ncurses.dev
       ngrok
+      openssl
       openssl.dev
       pkg-config
       postgresql
