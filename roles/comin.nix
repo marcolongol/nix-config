@@ -4,10 +4,12 @@
   config,
   lib,
   options,
+  pkgs,
   ...
 }: let
   cfg = config.roles.comin;
   inherit (config.services) comin;
+  agent = "127.0.0.1:8429";
 in {
   options.roles.comin = {
     enable = lib.mkEnableOption "GitOps deploys with comin";
@@ -68,10 +70,30 @@ in {
     })
 
     (lib.mkIf cfg.metrics.enable {
+      # comin's own metrics don't say how long a deployment took.
+      services.comin.postDeploymentCommand = lib.getExe (pkgs.writeShellApplication {
+        name = "comin-deployment-metrics";
+        runtimeInputs = [pkgs.curl pkgs.jq];
+        text = ''
+          jq -r --arg instance ${lib.escapeShellArg config.networking.hostName} '
+            def epoch: capture("^(?<s>[^.Z]+)(?<f>[.][0-9]+)?Z$") | (.s + "Z" | fromdateiso8601) + ("0" + (.f // "") | tonumber);
+            [.deployments[] | select(.ended_at != null and .generation.source.git.selected_commit_id != null)]
+            | max_by(.ended_at | epoch)
+            | .generation as $g
+            | "instance=\"\($instance)\",commit_id=\"\($g.source.git.selected_commit_id)\"" as $labels
+            | "comin_deployment_ended_timestamp_seconds{\($labels),status=\"\(.status)\"} \(.ended_at | epoch)",
+              ({eval: [$g.eval_started_at, $g.eval_ended_at], build: [$g.build_started_at, $g.build_ended_at], switch: [.started_at, .ended_at]}
+                | to_entries[] | select(.value | all)
+                | "comin_deployment_duration_seconds{\($labels),phase=\"\(.key)\"} \((.value[1] | epoch) - (.value[0] | epoch))")
+          ' "''${1:-/var/lib/comin/store.json}" \
+            | curl -fsS --max-time 10 --retry 5 --retry-connrefused --data-binary @- http://${agent}/api/v1/import/prometheus
+        '';
+      });
+
       services.vmagent = {
         enable = true;
         remoteWrite.url = cfg.metrics.url;
-        extraArgs = ["-httpListenAddr=127.0.0.1:8429"];
+        extraArgs = ["-httpListenAddr=${agent}"];
         prometheusConfig = {
           global.scrape_interval = "1m";
           scrape_configs = [
