@@ -32,7 +32,6 @@
       playerctl
       slurp
       solaar
-      thunderbird
       vlc
       wl-clipboard
     ];
@@ -70,7 +69,6 @@
     };
 
     omninix.persistence.directories = [
-      ".thunderbird"
       # 1Password GUI comes from roles.desktop.
       ".config/1Password"
       # gnome-keyring: app secrets and Chromium's cookie/password key

@@ -15,6 +15,7 @@
   profiles = {
     common.enable = true;
     developer.enable = true;
+    mail.enable = true;
     worker.enable = true;
   };
 

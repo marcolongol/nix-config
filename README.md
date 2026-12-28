@@ -90,12 +90,12 @@ flake.nix          inputs + flake-parts with omninix.flakeModules.default
 hosts/<name>/      one machine: roles, users, monitors, hardware, disko
 roles/             what a machine does (system side, some with a home side)
 users/lucas/       who I am: profiles, git/ssh/gpg, personal secrets, pubkeys.nix
-profiles/          what a user gets (common, developer, worker)
+profiles/          what a user gets (common, developer, mail, worker)
 modules/flake/     flake-parts config: formatter, claude-code package
 modules/nixos/     imported into every host (GPU drivers, Surfshark, Cloudflare tunnel)
 modules/nixos/internal/  this flake only: identity, secrets, site values, harmony-sase
 modules/home/      imported for every user (zsh, starship, tmux, git, direnv, languages)
-modules/home/internal/   this flake only: claude-code
+modules/home/internal/   this flake only: site values, claude-code
 packages/          own packages, available as pkgs.<name> (surfshark, harmony-sase)
 overlays/          nixpkgs overrides (claude-code, freecad)
 secrets/           sops files: shared.yaml, <host>.yaml, users/<user>.yaml
@@ -190,6 +190,7 @@ Hosts set their monitor layout the same way.
 |---|---|
 | `common` | everyday tools: zsh, tmux, starship, nixievim, ghostty, btop |
 | `developer` | git, direnv, languages (.NET, Go, Node, Python), Kubernetes tools and a k3d cluster, lazygit/lazydocker; claude-code on my machines |
+| `mail` | Thunderbird, with the accounts from `accounts.email` |
 | `worker` | work apps (Remmina, Webex, LibreOffice, Todoist) |
 | `sops` | omninix's profile: finds a user's secrets in `users/<user>.yaml` |
 
@@ -249,6 +250,7 @@ omninix = {
 | `roles.docker`, `roles.laptop` | nothing (laptop assumes Intel) |
 | `profiles.common` | nothing; nixievim if you import its HM module and overlay. Brings zsh, tmux, starship and the Nix tools |
 | `profiles.developer` | `allowUnfree` (Copilot CLI) |
+| `profiles.mail` | your accounts in `accounts.email.accounts`, with `thunderbird.enable` |
 | `profiles.worker` | `allowUnfree` (Webex) |
 | `nixosModules.nvidia`, `nixosModules.amd` | off until you set `hardware.nvidia-custom.enable` (needs `allowUnfree`) or `hardware.amd-custom.enable` |
 | `nixosModules.surfshark` | `allowUnfree` (the package itself is included) |
@@ -262,7 +264,7 @@ In `extraRoles`, `nfsClient` and `homeVpn` go by their file names: `nfs-client` 
 </details>
 
 Not shared, under `internal/`: my identity and keys, site values (hostname,
-time zone, deploy, NAS, VPN agents, wallpaper rotation), harmony-sase,
+time zone, deploy, NAS, mail server, VPN agents, wallpaper rotation), harmony-sase,
 and claude-code.
 
 Pin a revision through your lock. Breaking changes to shared pieces are `!`
