@@ -19,6 +19,14 @@
       "depNameTemplate": "@anthropic-ai/claude-code",
       "datasourceTemplate": "npm",
     },
+    {
+      "customType": "regex",
+      "description": "Images annotated with a `# renovate:` comment in profile YAML",
+      "managerFilePatterns": ["/^profiles/.+\\.ya?ml$/"],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+) versioning=(?<versioning>\\S+)\\s+image: [^\\s:]+:(?<currentValue>\\S+)",
+      ],
+    },
   ],
 
   "packageRules": [

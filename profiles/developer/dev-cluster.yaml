@@ -1,0 +1,28 @@
+apiVersion: k3d.io/v1alpha5
+kind: Simple
+metadata:
+  name: dev
+# renovate: datasource=docker depName=rancher/k3s versioning=regex:^v(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)-k3s(?<build>\d+)$
+image: rancher/k3s:v1.31.5-k3s1
+servers: 1
+agents: 2
+network: k3d-dev
+# Registry and ingress on loopback only: docker-published ports bypass
+# the host firewall, so 0.0.0.0 would expose them to the LAN.
+registries:
+  create:
+    name: registry.localhost
+    host: "127.0.0.1"
+    hostPort: "5000"
+  config: |
+    mirrors:
+      "registry.localhost:5000":
+        endpoint:
+          - "http://registry.localhost:5000"
+ports:
+  - port: 127.0.0.1:80:80
+    nodeFilters:
+      - loadbalancer
+  - port: 127.0.0.1:443:443
+    nodeFilters:
+      - loadbalancer

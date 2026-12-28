@@ -6,10 +6,10 @@
 }: {
   # Relative import: the profile works without the flake's homeModules.
   imports = [
-    ../modules/home/direnv.nix
-    ../modules/home/git.nix
-    ../modules/home/lang
-    ../modules/home/session-path.nix
+    ../../modules/home/direnv.nix
+    ../../modules/home/git.nix
+    ../../modules/home/lang
+    ../../modules/home/session-path.nix
   ];
 
   options.profiles.developer.enable = lib.mkEnableOption "developer tools and CLI configuration";
@@ -73,6 +73,7 @@
       wl-clipboard
       xz.dev
       zlib.dev
+      (writeShellScriptBin "k3d-dev" (builtins.readFile ./k3d-dev.sh))
     ];
 
     programs = {
@@ -148,7 +149,6 @@
       };
 
       zsh.shellAliases = {
-        k3d-dev = "k3d cluster create --config ~/.config/k3d/dev-cluster.yaml --kubeconfig-update-default";
         k = "kubectl";
         kn = "kubens";
         kx = "kubectx";
@@ -160,34 +160,7 @@
     # ----------------
     # SECTION: k3d
     # ----------------
-    home.file.".config/k3d/dev-cluster.yaml".text = ''
-      apiVersion: k3d.io/v1alpha5
-      kind: Simple
-      metadata:
-        name: dev
-      image: rancher/k3s:v1.31.5-k3s1
-      servers: 1
-      agents: 2
-      # Registry and ingress on loopback only: docker-published ports bypass
-      # the host firewall, so 0.0.0.0 would expose them to the LAN.
-      registries:
-        create:
-          name: registry.localhost
-          host: "127.0.0.1"
-          hostPort: "5000"
-        config: |
-          mirrors:
-            "registry.localhost:5000":
-              endpoint:
-                - "http://registry.localhost:5000"
-      ports:
-        - port: 127.0.0.1:80:80
-          nodeFilters:
-            - loadbalancer
-        - port: 127.0.0.1:443:443
-          nodeFilters:
-            - loadbalancer
-    '';
+    home.file.".config/k3d/dev-cluster.yaml".source = ./dev-cluster.yaml;
 
     omninix.persistence.directories = [
       ".config/github-copilot"
