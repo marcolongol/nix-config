@@ -1,6 +1,11 @@
-{pkgs, ...}: {
-  # Let our glass theme own the look. Stylix would otherwise inject its own
-  # colors and clobber the rasi accents.
+{
+  config,
+  pkgs,
+  ...
+}: let
+  c = config.lib.stylix.colors.withHashtag;
+in {
+  # Stylix's rofi theme is flat; ours is glass.rasi, palette still from stylix.
   stylix.targets.rofi.enable = false;
 
   programs.rofi = {
@@ -9,7 +14,19 @@
       rofi-emoji
       rofi-calc
     ];
-    theme = ./glass.rasi;
+    theme = toString (pkgs.writeText "glass.rasi" (''
+        * {
+          bg-base: ${c.base00}99; /* translucent, blurred by Hyprland */
+          bg-elev: ${c.base01}cc; /* selected / input pill */
+          fg: ${c.base05};
+          fg-dim: ${c.base04};
+          accent: ${c.base0D};
+          accent-soft: ${c.base0D}33;
+          accent-bold: bold ${c.base0D};
+          urgent-color: ${c.base08};
+        }
+      ''
+      + builtins.readFile ./glass.rasi));
     settings = {
       modi = "drun,run,window,emoji,calc";
       show-icons = true;

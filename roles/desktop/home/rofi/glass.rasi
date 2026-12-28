@@ -1,17 +1,11 @@
 /*
  * Glass theme — matches the waybar glassmorphism look.
  * Hyprland's blur layer adds the actual backdrop blur; rasi just sets
- * translucent backgrounds and layered borders.
+ * translucent backgrounds and layered borders. The colours (@bg-base, @accent, …)
+ * come from the stylix palette, prepended in default.nix.
  */
 
 * {
-    bg-base:        #1a1c2099;   /* translucent dark base */
-    bg-elev:        #2a2d35cc;   /* selected / input pill  */
-    fg:             #e8e8ea;
-    fg-dim:         #b8bcc8;
-    accent:         #a3c5f0;     /* periwinkle — matches CPU-temp icon */
-    accent-soft:    #a3c5f033;
-    urgent-color:   #f5a3a3;
     border-light:   #ffffff22;
     font:           "JetBrainsMono Nerd Font 11";
     background-color: transparent;
@@ -89,7 +83,7 @@ element-icon {
 element-text {
     vertical-align:   0.5;
     text-color:       @fg;
-    highlight:        bold #a3c5f0;
+    highlight:        @accent-bold;
     background-color: transparent;
 }
 
