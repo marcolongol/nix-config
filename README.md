@@ -13,12 +13,12 @@ Hyprland on the desktop, a new colour scheme with each deploy, and a root that's
 
 [Desktop](#desktop) · [Machines](#machines) · [Layout](#layout) · [How it fits](#how-it-fits-together) · [Reuse](#reuse-my-roles) · [Secrets](#secrets) · [New machine](#adding-a-machine) · [Day to day](#day-to-day)
 
-<img src="wallpapers/bz6aq63h656h1.jpeg" alt="Wallpaper: a snowy mountain at dusk above a lit cabin" width="100%">
+<img src=".github/assets/desktop.webp" alt="Hyprland desktop with Neovim, fastfetch and btop, themed from a coffee bar wallpaper" width="100%">
 
 </div>
 
 It's built on [omninix](https://github.com/marcolongol/omninix), which discovers the
-directories below and wires hosts, users, secrets and impermanence together.
+directories below and wires hosts, roles, users and profiles together.
 
 > [!NOTE]
 > It's a personal config, not a template. Borrow whatever patterns are useful. For a
@@ -38,15 +38,12 @@ directories below and wires hosts, users, secrets and impermanence together.
 
 **The wallpaper sets the theme.** Each new commit picks one from [`wallpapers/`](wallpapers),
 and Stylix recolours everything from the bar to the boot splash to match.
+These shots are from `nixos-omen`.
 
 <table>
 <tr>
-<td><img src="wallpapers/bq2smnfeptwg1.jpeg" alt="Wallpaper: a cabin in a snowy valley"></td>
-<td><img src="wallpapers/kdzlhu5ezy2h1.jpeg" alt="Wallpaper: a snowy village at night"></td>
-</tr>
-<tr>
-<td><img src="wallpapers/sbed85x1oy3h1.jpeg" alt="Wallpaper: a stone lantern on a forest path"></td>
-<td><img src="wallpapers/r3qfz5trp7yg1.jpeg" alt="Wallpaper: a wooden coffee bar"></td>
+<td><img src=".github/assets/lazygit.webp" alt="lazygit showing a diff next to a file tree of the repo"></td>
+<td><img src=".github/assets/launcher.webp" alt="Rofi app launcher open over a terminal"></td>
 </tr>
 </table>
 
@@ -81,6 +78,8 @@ The full list is in [`hyprland.nix`](roles/desktop/home/hyprland.nix).
 | `nixos-vm` | Throwaway VM for testing | common, comin, desktop, nfsClient |
 | `nixos-wsl` | WSL distro, stock `nixos` user, no Home Manager | common, comin |
 
+Every host except `nixos-wsl` also gets the `sops` role, from `modules/nixos/internal/secrets.nix`.
+
 Home Manager also builds standalone for non-NixOS machines:
 `home-manager switch --flake .#lucas`.
 
@@ -92,13 +91,13 @@ hosts/<name>/      one machine: roles, users, monitors, hardware, disko
 roles/             what a machine does (system side, some with a home side)
 users/lucas/       who I am: profiles, git/ssh/gpg, personal secrets, pubkeys.nix
 profiles/          what a user gets (common, developer, worker)
-modules/flake/     flake-parts config: formatter
-modules/nixos/     imported into every host (drivers, services)
-modules/nixos/internal/  this flake only: identity, site values (site.nix)
-modules/home/      imported for every user (zsh, starship, tmux, languages)
+modules/flake/     flake-parts config: formatter, claude-code package
+modules/nixos/     imported into every host (GPU drivers, Surfshark, Cloudflare tunnel)
+modules/nixos/internal/  this flake only: identity, secrets, site values, harmony-sase
+modules/home/      imported for every user (zsh, starship, tmux, git, direnv, languages)
 modules/home/internal/   this flake only: claude-code
 packages/          own packages, available as pkgs.<name> (surfshark, harmony-sase)
-overlays/          nixpkgs overrides (overrides.nix)
+overlays/          nixpkgs overrides (claude-code, freecad)
 secrets/           sops files: shared.yaml, <host>.yaml, users/<user>.yaml
 wallpapers/        stylix wallpapers
 ```
@@ -107,8 +106,9 @@ Every `.nix` file in these directories is picked up automatically. Adding a role
 profile, package or overlay means adding the file, nothing else. Files under an
 `internal/` folder are used here but not exported for other flakes: they read this
 flake's inputs or hold values specific to these machines. Third-party modules (disko,
-impermanence, stylix, comin, nix-index, nixievim, zen) are listed once in `flake.nix`
-as `extraNixosModules` / `extraHomeModules`.
+impermanence, stylix, comin, nix-index, sops-nix, nixievim, zen) are listed once in
+`flake.nix` as `extraNixosModules` / `extraHomeModules`. The `impermanent` and `sops`
+pieces come from omninix, picked by name in `extraRoles` / `extraProfiles`.
 
 ## How it fits together
 
@@ -172,26 +172,26 @@ Hosts set their monitor layout the same way.
 
 | Role | What it does |
 |---|---|
-| `common` | base system: nix settings, SSH, networking, shared secrets |
-| `comin` | GitOps: pulls `main` and switches the host; optionally pushes its metrics to Prometheus |
+| `common` | base system: nix settings, SSH, networking, YubiKey support |
+| `comin` | GitOps: pulls `main` and switches the host, signed commits only; optionally pushes its metrics to Prometheus |
 | `desktop` | Hyprland (UWSM), SDDM, Pipewire, Stylix; home side: Waybar, Rofi, Zen, scripts |
 | `laptop` | power management; home side: battery alerts |
 | `gaming` | Steam, Proton-GE, GameMode; home side: MangoHud, Discord |
-| `docker` | Docker daemon, k3d local DNS |
+| `docker` | Docker daemon, with automatic pruning |
 | `nfsClient` | NFS automounts per active user |
 | `syncthing` | Syncs home folders through an always-on hub |
 | `homeVpn` | WireGuard split tunnel home (NetworkManager profile `home`), started by hand from nm-applet |
-| `impermanent` | omninix's shipped role: `/persist` plus a btrfs root wipe on every boot |
-| `sops` | omninix's shipped role: secrets from `<host>.yaml` and `shared.yaml` |
+| `impermanent` | omninix's role: `/persist` plus an optional btrfs root wipe on every boot |
+| `sops` | omninix's role: finds `<host>.yaml` and `shared.yaml` by name |
 
 ### Profiles
 
 | Profile | What it does |
 |---|---|
-| `common` | everyday tools: nixievim, ghostty, btop, user sops |
-| `developer` | git, direnv, Kubernetes tooling, lazygit/lazydocker, claude-code |
-| `worker` | work apps (Remmina, Webex, LibreOffice, …) |
-| `sops` | omninix's shipped profile: a user's secrets from `users/<user>.yaml` |
+| `common` | everyday tools: zsh, tmux, starship, nixievim, ghostty, btop |
+| `developer` | git, direnv, languages (.NET, Go, Node, Python), Kubernetes tools and a k3d cluster, lazygit/lazydocker; claude-code on my machines |
+| `worker` | work apps (Remmina, Webex, LibreOffice, Todoist) |
+| `sops` | omninix's profile: finds a user's secrets in `users/<user>.yaml` |
 
 ## Reuse my roles
 
@@ -239,19 +239,25 @@ omninix = {
 
 | Piece | You bring |
 |---|---|
+| `roles.comin` | comin's NixOS module and overlay, `url` and `gpgPublicKeyPaths` |
 | `roles.common` | nothing; set your hostname, time zone and any extra ports yourself. comma is on if you import nix-index-database |
-| `roles.desktop` | stylix's NixOS module and `stylix.image`. zen is used if you import its HM module, chromium otherwise |
+| `roles.desktop` | `allowUnfree` (1Password), stylix's NixOS module and `stylix.image`. zen is used if you import its HM module, chromium otherwise |
 | `roles.nfsClient` | `server` and `shares` |
 | `roles.homeVpn` | `address`, `endpoint`, `publicKey`, `allowedIPs`, and a runtime `privateKeyFile`; `dns` is optional |
-| `roles.gaming` | nothing (`openFirewall` opens Steam's ports) |
+| `roles.syncthing` | `hub.id` and `folders`; `hub.addresses` is optional |
+| `roles.gaming` | `allowUnfree` (Steam, Discord); `openFirewall` opens Steam's ports |
 | `roles.docker`, `roles.laptop` | nothing (laptop assumes Intel) |
-| `profiles.common` | nothing; nixievim if you import its HM module. Brings zsh, tmux, starship and the Nix tools |
-| `profiles.developer` | nothing (it brings its language toolchains) |
-| `profiles.worker` | `allowUnfree` |
+| `profiles.common` | nothing; nixievim if you import its HM module and overlay. Brings zsh, tmux, starship and the Nix tools |
+| `profiles.developer` | `allowUnfree` (Copilot CLI) |
+| `profiles.worker` | `allowUnfree` (Webex) |
+| `nixosModules.nvidia`, `nixosModules.amd` | off until you set `hardware.nvidia-custom.enable` (needs `allowUnfree`) or `hardware.amd-custom.enable` |
 | `nixosModules.surfshark` | `allowUnfree` (the package itself is included) |
 | `nixosModules.cloudflare-tunnel` | `tunnelId`, `domain`, and a runtime `credentialsFile` |
 | `homeModules.zsh` | nothing; note that it aliases cat, top, du and ps |
 | `homeModules.tmux` | nothing; `weather` and `autoAttach` are optional |
+| `homeModules.{direnv,git,lang,starship}` | nothing |
+
+In `extraRoles`, `nfsClient` and `homeVpn` go by their file names: `nfs-client` and `home-vpn`.
 
 </details>
 
@@ -260,33 +266,36 @@ time zone, deploy, NAS, VPN agents, wallpaper rotation), harmony-sase,
 and claude-code.
 
 Pin a revision through your lock. Breaking changes to shared pieces are `!`
-commits (`git log --grep '!:'`). Needs omninix with `extraNixosModules`/`internal/`
-support (2026-11-03 or later).
+commits (`git log --grep '!:'`). Built and tested against omninix `release-26.11`.
 
 ## Secrets
 
-sops-nix, using the files in `secrets/`. omninix's shipped `sops` role and profile
-pick them up by name; `modules/nixos/internal/secrets.nix` turns the role on and sets
-the login password:
+[sops-nix](https://github.com/Mic92/sops-nix), an input of this flake, does the
+decrypting. omninix doesn't bring it or turn it on; its optional `sops` role and profile
+only find the files in `secrets/` by name. `modules/nixos/internal/secrets.nix` enables
+the role and sets the login password, and `users/lucas/secrets.nix` enables the profile.
 
 | File | Decrypted by | Holds |
 |---|---|---|
-| `secrets/shared.yaml` | every host (SSH host key, as age) | secrets all hosts need |
-| `secrets/<host>.yaml` | that host | the host's own secrets (its default sops file) |
-| `secrets/users/lucas.yaml` | every host, and me (YubiKey GPG) | my login password (`hashed-password`), plus Home Manager secrets |
+| `secrets/shared.yaml` | `nixos-lt`, `nixos-dt`, `nixos-omen` (SSH host key, as age), and me (YubiKey GPG) | secrets all hosts need |
+| `secrets/<host>.yaml` | that host, and me | the host's own secrets (its default sops file) |
+| `secrets/users/lucas.yaml` | the same three hosts, and me | my login password (`hashed-password`), plus Home Manager secrets |
 
-Who can decrypt what is in [`.sops.yaml`](.sops.yaml). Home Manager secrets decrypt
-at login through the YubiKey. Without the key plugged in they stay empty until
+Who can decrypt what is in [`.sops.yaml`](.sops.yaml). `nixos-vm` and `nixos-wsl` have no
+key there: the VM uses a throwaway password, and WSL keeps the `sops` role off.
+
+Home Manager secrets decrypt at login through the YubiKey. Without the key plugged in they stay empty until
 `systemctl --user start sops-nix.service`.
 
-Login also accepts the YubiKey's SSH key through `pam_ssh_agent_auth`
-(`modules/nixos/internal/identity.nix`); the password is the fallback. Users are immutable
+`sudo` and the lock screen also accept the YubiKey through `pam_ssh_agent_auth`
+(`modules/nixos/internal/identity.nix`), with the password as fallback. Users are immutable
 (`users.mutableUsers = false`) on every host with repo users.
 
 ## Impermanence
 
 `nixos-lt`, `nixos-dt` and `nixos-omen` throw away their root on every boot. Only what's in
-`/persist` survives. Anything that needs to stick is declared next to the config that
+`/persist` survives; old roots are kept for 30 days in case something was missed.
+Anything that needs to stick is declared next to the config that
 uses it:
 
 ```nix
@@ -300,8 +309,10 @@ How the wipe works, its safety checks, and live-USB recovery:
 ## Adding a machine
 
 > [!WARNING]
-> Enabling the wipe before the host key is in `/persist` locks you out: sops can't
-> decrypt the password.
+> On a machine that's already running, copy its SSH host keys into `/persist` **before**
+> enabling `impermanent`. Without them sops can't decrypt the password and you're locked
+> out. Follow omninix's
+> [rollout steps](https://github.com/marcolongol/omninix/blob/main/docs/impermanence.md#rolling-it-out-on-a-running-machine-%EF%B8%8F).
 
 <details>
 <summary><b>Show the five steps</b></summary>
@@ -310,8 +321,8 @@ How the wipe works, its safety checks, and live-USB recovery:
 1. **Host config.** Create `hosts/<name>/default.nix` plus `disko-config.nix`,
    copying from `nixos-lt`. Start **without** `impermanent.wipe`.
 2. **Secrets.** Add a placeholder age key and a `creation_rules` entry for the host in
-   `.sops.yaml`, then create `secrets/<name>.yaml` with `sops`. Commit and push so
-   comin can pull on first boot.
+   `.sops.yaml`, then create `secrets/<name>.yaml` with `sops` if the host needs its own secrets.
+   Push a signed commit: comin ignores unsigned ones.
 3. **Install** from a NixOS ISO:
    ```bash
    sudo disko --mode disko hosts/<name>/disko-config.nix
@@ -319,14 +330,17 @@ How the wipe works, its safety checks, and live-USB recovery:
    cp /mnt/etc/nixos/hardware-configuration.nix hosts/<name>/hardware-config.nix
    sudo nixos-install --flake .#<name>
    ```
-4. **Real host key.** On the new host run `ssh-to-age < /etc/ssh/ssh_host_ed25519_key.pub`.
+4. **Real host key.** The password can't decrypt yet, so log in over SSH with the YubiKey
+   and run
+   `nix run nixpkgs#ssh-to-age -- -i /persist/etc/ssh/ssh_host_ed25519_key.pub`.
    Then, on a machine with the YubiKey:
-   - put that key in `.sops.yaml` in place of the placeholder;
+   - put that key in `.sops.yaml` in place of the placeholder, and list the host under
+     `shared.yaml` and `users/lucas.yaml`;
    - run `sops updatekeys` on `shared.yaml`, `<name>.yaml` and `users/lucas.yaml`;
-   - commit and push.
-5. **Then the wipe.** Copy the SSH host keys and `/etc/machine-id` into `/persist`,
-   reboot once to check, then enable `impermanent.wipe`. Follow the
-   [staged rollout](https://github.com/marcolongol/omninix/blob/main/docs/impermanence.md#%EF%B8%8F-rolling-it-out-on-an-existing-machine).
+   - push another signed commit.
+5. **Then the wipe.** The `impermanent` role already keeps the SSH host keys and
+   `/etc/machine-id` in `/persist`. Reboot, check that the password works and that
+   `sudo ls /run/secrets-for-users` lists it, then enable `impermanent.wipe`.
 
 </details>
 
@@ -339,8 +353,11 @@ nix fmt                         # alejandra
 nixos-rebuild build-vm --flake .#nixos-vm
 ```
 
-- **Deploys:** comin on each host pulls `main` and switches by itself.
-- **Updates:** Renovate opens PRs for flake inputs and the k3d cluster image; nothing automerges, every
-  bump is reviewed.
-- **CI:** on PRs and pushes to `main`: checks the flake and formatting,
-  evaluates the standalone Home Manager config, and builds the WSL tarball.
+- **Deploys:** comin on each host pulls `main` and switches by itself, but only to
+  commits signed with my key.
+- **Updates:** Renovate opens PRs for flake inputs, GitHub Actions, Claude Code and the k3d
+  cluster image; nothing automerges.
+- **CI:** PRs and pushes to `main` check the flake and formatting and evaluate the
+  standalone Home Manager config. Pushes that touch `flake.lock`, `roles/common.nix` or
+  the WSL host also build the WSL tarball.
+- **Review:** Claude reviews each PR once, and answers when mentioned in a comment.
