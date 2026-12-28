@@ -66,6 +66,14 @@
       lazygit = {
         enable = true;
         settings = {
+          gui = {
+            nerdFontsVersion = "3";
+            showNumstatInFilesView = true;
+            showDivergenceFromBaseBranch = "arrowAndNumber";
+          };
+          # Nix handles updates; method = "never" would still check.
+          update.days = 0;
+          disableStartupPopups = true;
           git.diffRenderers = [
             {
               colorArg = "always";
@@ -106,6 +114,7 @@
       ".copilot"
       ".local/share/DBeaverData"
       ".local/share/mise"
+      ".local/state/lazygit"
       ".local/state/mise"
     ];
   };
