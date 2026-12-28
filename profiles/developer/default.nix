@@ -54,7 +54,10 @@
 
     programs = {
       # gh plus its git credential helper for github.com
-      gh.enable = true;
+      gh = {
+        enable = true;
+        settings.git_protocol = "ssh";
+      };
       aria2.enable = true;
       dbeaver.enable = true;
       github-copilot-cli.enable = true;
@@ -98,8 +101,13 @@
         settings."*" = {
           ServerAliveInterval = 60;
           ServerAliveCountMax = 3;
-          Compression = true;
           AddKeysToAgent = "yes";
+        };
+        # Reuse connections; github.com only, as any process of yours can use an open one.
+        settings."github.com" = {
+          ControlMaster = "auto";
+          ControlPath = "~/.ssh/control-%C";
+          ControlPersist = "10m";
         };
       };
 

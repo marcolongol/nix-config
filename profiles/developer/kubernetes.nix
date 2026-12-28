@@ -22,7 +22,14 @@
     ];
 
     programs = {
-      k9s.enable = true;
+      k9s = {
+        enable = true;
+        settings.k9s = {
+          # Nix handles updates.
+          skipLatestRevCheck = true;
+          logger.tail = 500;
+        };
+      };
 
       kubecolor = {
         enable = true;

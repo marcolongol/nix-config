@@ -27,8 +27,13 @@
 
           # Security & Performance
           push.autoSetupRemote = true;
+          # Background fetches (lazygit) would otherwise defeat --force-with-lease.
+          push.useForceIfIncludes = true;
           fetch.prune = true;
           rebase.autoStash = true;
+          rebase.autoSquash = true;
+          rebase.updateRefs = true;
+          commit.verbose = true;
           rerere.enabled = true;
 
           # Better Diffs & Merges
