@@ -13,7 +13,7 @@ Hyprland on the desktop, a new colour scheme with each deploy, and a root that's
 
 [Desktop](#desktop) · [Machines](#machines) · [Layout](#layout) · [How it fits](#how-it-fits-together) · [Reuse](#reuse-my-roles) · [Secrets](#secrets) · [New machine](#adding-a-machine) · [Day to day](#day-to-day)
 
-<img src=".github/assets/desktop.webp" alt="Hyprland desktop with Neovim, fastfetch and btop, themed from a coffee bar wallpaper" width="100%">
+<img src=".github/assets/desktop.webp" alt="Hyprland desktop with Neovim, fastfetch and btop, themed from a snowy mountain wallpaper" width="100%">
 
 </div>
 
