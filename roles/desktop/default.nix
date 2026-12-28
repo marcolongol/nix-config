@@ -44,6 +44,9 @@
 
         hyprlock.enable = true;
 
+        # Tray icon for Wi-Fi and VPN connections.
+        nm-applet.enable = true;
+
         _1password.enable = true;
         _1password-gui = {
           enable = true;

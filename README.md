@@ -113,7 +113,7 @@ Hosts set their monitor layout the same way.
 | `docker` | Docker daemon, k3d local DNS |
 | `nfsClient` | NFS automounts per active user |
 | `syncthing` | Syncs home folders through an always-on hub |
-| `homeVpn` | WireGuard split tunnel home (`wg-quick-home`), started by hand |
+| `homeVpn` | WireGuard split tunnel home (NetworkManager profile `home`), started by hand from nm-applet |
 | `impermanent` | omninix's shipped role: `/persist` plus a btrfs root wipe on every boot |
 | `sops` | omninix's shipped role: secrets from `<host>.yaml` and `shared.yaml` |
 

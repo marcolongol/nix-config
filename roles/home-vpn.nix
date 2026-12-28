@@ -1,5 +1,5 @@
-# WireGuard split tunnel back to a home network (wg-quick interface `home`),
-# off by default: `systemctl start wg-quick-home` when away.
+# WireGuard split tunnel back to a home network (NetworkManager profile `home`),
+# off by default: connect from nm-applet or `nmcli connection up home` when away.
 {
   config,
   lib,
@@ -51,17 +51,42 @@ in {
       }
     ];
 
-    networking.wg-quick.interfaces.home = {
-      address = [cfg.address];
-      inherit (cfg) dns privateKeyFile autostart;
-      peers = [
-        {
-          inherit (cfg) endpoint publicKey allowedIPs;
+    networking.networkmanager = {
+      enable = true;
+      ensureProfiles.profiles.home = {
+        connection = {
+          id = "home";
+          type = "wireguard";
+          interface-name = "home";
+          autoconnect = cfg.autostart;
+        };
+        # Substituted at runtime from privateKeyFile, see below.
+        wireguard.private-key = "$HOME_VPN_PRIVATE_KEY";
+        "wireguard-peer.${cfg.publicKey}" = {
+          inherit (cfg) endpoint;
+          allowed-ips = lib.concatStringsSep ";" cfg.allowedIPs;
           # Keeps the NAT mapping open on hotel/mobile networks.
-          persistentKeepalive = 25;
-        }
-      ];
+          persistent-keepalive = 25;
+        };
+        ipv4 =
+          {
+            method = "manual";
+            address1 = cfg.address;
+          }
+          // lib.optionalAttrs (cfg.dns != []) {
+            dns = lib.concatStringsSep ";" cfg.dns;
+            # Sends every lookup to the home resolvers while the tunnel is up.
+            dns-search = "~.";
+          };
+        ipv6.method = "disabled";
+      };
     };
+
+    # privateKeyFile holds the bare key, not the KEY=value that environmentFiles needs.
+    systemd.services.NetworkManager-ensure-profiles.script = lib.mkBefore ''
+      HOME_VPN_PRIVATE_KEY="$(cat ${lib.escapeShellArg cfg.privateKeyFile})"
+      export HOME_VPN_PRIVATE_KEY
+    '';
 
     environment.systemPackages = [pkgs.wireguard-tools];
   };
