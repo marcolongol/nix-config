@@ -4,7 +4,8 @@
   lib,
   ...
 }: let
-  users = config.omninix.activeUsers;
+  # Without the sops role the host can't decrypt passwords; set them with `passwd`.
+  users = lib.optionals config.roles.sops.enable config.omninix.activeUsers;
   dir = ../../../secrets;
 in {
   roles.sops = {
