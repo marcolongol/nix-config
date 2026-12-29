@@ -76,7 +76,7 @@ The full list is in [`hyprland.nix`](roles/desktop/home/hyprland.nix).
 | `nixos-dt` | Desktop | common, comin, desktop, gaming, docker, nfsClient, syncthing, impermanent (with root wipe) |
 | `nixos-omen` | HP Omen 15 laptop, LUKS-encrypted | common, comin, laptop, desktop, gaming, docker, nfsClient, syncthing, homeVpn, impermanent (with root wipe) |
 | `nixos-vm` | Throwaway VM for testing | common, comin, desktop, nfsClient |
-| `nixos-wsl` | WSL distro, stock `nixos` user, no Home Manager | common, comin |
+| `nixos-wsl` | WSL distro, logs in as `lucas` | common, comin |
 
 Every host except `nixos-wsl` also gets the `sops` role, from `modules/nixos/internal/secrets.nix`.
 
@@ -284,14 +284,15 @@ the role and sets the login password, and `users/lucas/secrets.nix` enables the 
 | `secrets/users/lucas.yaml` | the same three hosts, and me | my login password (`hashed-password`), plus Home Manager secrets |
 
 Who can decrypt what is in [`.sops.yaml`](.sops.yaml). `nixos-vm` and `nixos-wsl` have no
-key there: the VM uses a throwaway password, and WSL keeps the `sops` role off.
+key there: the VM uses a throwaway password, and WSL keeps the `sops` role off,
+so `lucas` has no password until you run `wsl -u root passwd lucas`.
 
 Home Manager secrets decrypt at login through the YubiKey. Without the key plugged in they stay empty until
 `systemctl --user start sops-nix.service`.
 
 `sudo` and the lock screen also accept the YubiKey through `pam_ssh_agent_auth`
 (`modules/nixos/internal/identity.nix`), with the password as fallback. Users are immutable
-(`users.mutableUsers = false`) on every host with repo users.
+(`users.mutableUsers = false`) on every host with the `sops` role.
 
 ## Impermanence
 

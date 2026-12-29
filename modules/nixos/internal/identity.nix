@@ -5,7 +5,7 @@
   pkgs,
   ...
 }: {
-  # Gated on active users: wsl keeps its upstream defaults.
+  # Only on hosts with repo users.
   config = lib.mkIf (config.omninix.activeUsers != []) {
     users.users = lib.genAttrs config.omninix.activeUsers (userName: {
       openssh.authorizedKeys.keys = let

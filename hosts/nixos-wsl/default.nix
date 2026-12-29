@@ -7,11 +7,12 @@
 
   imports = [inputs.nixos-wsl.nixosModules.default];
 
-  # Standalone: stock `nixos` user from NixOS-WSL, no repo users or home-manager.
   wsl = {
     enable = true;
-    defaultUser = "nixos";
+    defaultUser = "lucas";
   };
+
+  omninix.hostUsers.lucas.enable = true;
 
   roles = {
     common.enable = true;
