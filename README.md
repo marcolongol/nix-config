@@ -361,5 +361,6 @@ nixos-rebuild build-vm --flake .#nixos-vm
   cluster image; nothing automerges.
 - **CI:** PRs and pushes to `main` check the flake and formatting and evaluate the
   standalone Home Manager config. Pushes that touch `flake.lock`, `roles/common.nix` or
-  the WSL host also build the WSL tarball.
+  the WSL host also build the WSL tarball. Each PR gets a comment listing the
+  packages it changes per host.
 - **Review:** Claude reviews each PR once, and answers when mentioned in a comment.
