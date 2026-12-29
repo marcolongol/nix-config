@@ -13,8 +13,13 @@ in {
     realName = name;
     address = email;
     signature = personalSignature;
-    # Thunderbird wants the 16-digit key ID, the end of the fingerprint.
-    gpg.key = builtins.substring 24 16 pubKeys.gpg.fingerprint;
+    gpg = {
+      # Thunderbird wants the 16-digit key ID, the end of the fingerprint.
+      key = builtins.substring 24 16 pubKeys.gpg.fingerprint;
+      signByDefault = true;
+    };
+    # Home Manager has no option for this and sets it to false.
+    thunderbird.perIdentitySettings = id: {"mail.identity.id_${id}.attachPgpKey" = true;};
   };
 
   accounts.email.accounts."live.com" = {
@@ -42,11 +47,7 @@ in {
       htmlFormat = true;
       text = builtins.readFile ./teoco-signature.html;
     };
-    thunderbird = {
-      enable = true;
-      # The signature opens with "Regards", so skip the "-- " line above it.
-      perIdentitySettings = id: {"mail.identity.id_${id}.suppress_signature_separator" = true;};
-    };
+    thunderbird.enable = true;
   };
 
   programs = {
