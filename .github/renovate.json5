@@ -21,6 +21,14 @@
     },
     {
       "customType": "regex",
+      "description": "omen-space commit and tag in hp-wmi.nix",
+      "managerFilePatterns": ["/^hosts/nixos-omen/hp-wmi\\.nix$/"],
+      "matchStrings": ["rev = \"(?<currentDigest>[a-f0-9]{40})\"; # (?<currentValue>v\\S+)"],
+      "depNameTemplate": "yunusemreyl/omen-space",
+      "datasourceTemplate": "github-tags",
+    },
+    {
+      "customType": "regex",
       "description": "Images annotated with a `# renovate:` comment in profile YAML",
       "managerFilePatterns": ["/^profiles/.+\\.ya?ml$/"],
       "matchStrings": [

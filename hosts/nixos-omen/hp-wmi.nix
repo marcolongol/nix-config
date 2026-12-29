@@ -6,15 +6,16 @@
   ...
 }: let
   inherit (config.boot.kernelPackages) kernel;
+  # fetchGit needs no hash, so Renovate can bump it alone.
+  src = builtins.fetchGit {
+    url = "https://github.com/yunusemreyl/omen-space";
+    rev = "44553910e099e7b958fd9d1c3dc61571ee5ce247"; # v2.6.2
+    shallow = true;
+  };
   hp-wmi-omen = pkgs.stdenv.mkDerivation {
     pname = "hp-wmi-omen-space";
-    version = "2.6.2-${kernel.version}";
-    src = pkgs.fetchFromGitHub {
-      owner = "yunusemreyl";
-      repo = "omen-space";
-      rev = "v2.6.2";
-      hash = "sha256-xv4gxDSqGrh6VhMIOcp6Msoa8qwRqwdYBwZDHczLfrk=";
-    };
+    version = "${src.shortRev}-${kernel.version}";
+    inherit src;
     sourceRoot = "source/driver";
     nativeBuildInputs = kernel.moduleBuildDependencies;
     makeFlags =
