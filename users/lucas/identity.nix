@@ -10,6 +10,27 @@ in {
     address = email;
   };
 
+  accounts.email.accounts."live.com" = {
+    realName = name;
+    address = "lucas_marco@live.com";
+    flavor = "outlook.office365.com";
+    thunderbird.enable = true;
+  };
+
+  accounts.email.accounts."teoco.com" = rec {
+    realName = name;
+    address = "lucas.marcolongo@teoco.com";
+    userName = address;
+    # On-prem Exchange: no public IMAP/SMTP, and EWS only takes NTLM/Negotiate.
+    ews = {
+      host = "mail-us.teoco.com";
+      serviceDescriptionURL = "https://mail-us.teoco.com/EWS/Exchange.asmx";
+      authentication = "ntlm";
+      tls.enable = true;
+    };
+    thunderbird.enable = true;
+  };
+
   programs = {
     gpg = {
       enable = true;
