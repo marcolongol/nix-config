@@ -9,7 +9,7 @@
   # fetchGit needs no hash, so Renovate can bump it alone.
   src = builtins.fetchGit {
     url = "https://github.com/yunusemreyl/omen-space";
-    rev = "44553910e099e7b958fd9d1c3dc61571ee5ce247"; # v2.6.2
+    rev = "8d34bb8625be1ab467bf3e34119e1ec28e940ee7"; # v2.8.2
     shallow = true;
   };
   hp-wmi-omen = pkgs.stdenv.mkDerivation {
