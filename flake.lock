@@ -675,11 +675,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798064100,
-        "narHash": "sha256-jhJH/TfW2OX8zERP9GQ3yNfkQ9e8VyoOtHpejTT6YMo=",
+        "lastModified": 1798572210,
+        "narHash": "sha256-VWmkKrYwOAZy6K/GGAQSGQb7M4wHThUh8WezeFXW6HA=",
         "owner": "marcolongol",
         "repo": "omninix",
-        "rev": "b92220b27751537f3df91fd84e8158b448012ecc",
+        "rev": "788cc405f5202ee24380eab0967dcf0eb095a53f",
         "type": "github"
       },
       "original": {
