@@ -4,7 +4,7 @@
   imports = [
     ./disko-config.nix
     ./hardware-config.nix
-    ./hp-wmi.nix
+    ./omen-space.nix
   ];
 
   roles = {

@@ -331,6 +331,26 @@
         "type": "github"
       }
     },
+    "flake-utils": {
+      "inputs": {
+        "systems": [
+          "systems"
+        ]
+      },
+      "locked": {
+        "lastModified": 1794427683,
+        "narHash": "sha256-o7ey9gEilsxaifqJWnBDlYSKbNWYQYtKwDyXeZU2kaU=",
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "rev": "cd489559845d81f673a12885576016c65cbe9363",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "type": "github"
+      }
+    },
     "fromYaml": {
       "flake": false,
       "locked": {
@@ -592,6 +612,27 @@
         "type": "github"
       }
     },
+    "omen-space": {
+      "inputs": {
+        "flake-utils": "flake-utils",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798488204,
+        "narHash": "sha256-HGhZgjEOZdfLm7++7cOPI7M4OtiZXnSjllxiSFX+YzY=",
+        "owner": "omenspace",
+        "repo": "omen-space",
+        "rev": "e5c9b47073f619c1bfe65c1e645b9a958130a06f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "omenspace",
+        "repo": "omen-space",
+        "type": "github"
+      }
+    },
     "omninix": {
       "inputs": {
         "flake-parts": [
@@ -665,6 +706,7 @@
         "nixos-hardware": "nixos-hardware",
         "nixos-wsl": "nixos-wsl",
         "nixpkgs": "nixpkgs",
+        "omen-space": "omen-space",
         "omninix": "omninix_2",
         "sops-nix": "sops-nix",
         "stylix": "stylix",

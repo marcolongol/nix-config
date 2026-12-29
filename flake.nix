@@ -89,6 +89,15 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # HP control center + patched hp-wmi.
+    omen-space = {
+      url = "github:omenspace/omen-space";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-utils.inputs.systems.follows = "systems";
+      };
+    };
+
     # Claude Code plugins/skills: plain repos without flake.nix.
     claude-angular-skills = {
       url = "github:oguzhan18/angular-ecosystem-skills";
