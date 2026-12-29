@@ -20,7 +20,7 @@ in {
   accounts.email.accounts."teoco.com" = {
     realName = name;
     address = "lucas.marcolongo@teoco.com";
-    # Domain must be uppercase: Thunderbird hashes it uppercased but sends it as written.
+    # Domain must be uppercase until https://bugzilla.mozilla.org/show_bug.cgi?id=2111818 is fixed.
     userName = "US\\marcolongol";
     # On-prem Exchange: no public IMAP/SMTP, and EWS only takes NTLM/Negotiate.
     ews = {
