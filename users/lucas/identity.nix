@@ -17,10 +17,10 @@ in {
     thunderbird.enable = true;
   };
 
-  accounts.email.accounts."teoco.com" = rec {
+  accounts.email.accounts."teoco.com" = {
     realName = name;
     address = "lucas.marcolongo@teoco.com";
-    userName = address;
+    userName = "us\\marcolongol";
     # On-prem Exchange: no public IMAP/SMTP, and EWS only takes NTLM/Negotiate.
     ews = {
       host = "mail-us.teoco.com";
