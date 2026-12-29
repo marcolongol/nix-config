@@ -190,7 +190,7 @@ Hosts set their monitor layout the same way.
 |---|---|
 | `common` | everyday tools: zsh, tmux, starship, nixievim, ghostty, btop |
 | `developer` | git, direnv, languages (.NET, Go, Node, Python), Kubernetes tools and a k3d cluster, lazygit/lazydocker; claude-code on my machines |
-| `mail` | Thunderbird, with the accounts from `accounts.email` |
+| `mail` | Thunderbird with the ThunderAI add-on, and the accounts from `accounts.email` |
 | `worker` | work apps (Remmina, Webex, LibreOffice, Todoist) |
 | `sops` | omninix's profile: finds a user's secrets in `users/<user>.yaml` |
 
