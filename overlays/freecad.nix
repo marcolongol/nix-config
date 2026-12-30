@@ -1,4 +1,4 @@
-final: prev: {
+_final: prev: {
   freecad = prev.freecad.overrideAttrs (old: {
     buildInputs =
       map (
