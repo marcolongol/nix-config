@@ -15,6 +15,11 @@
         autoSubmit = true;
       };
       outputStyle = "Concise"; # built-in
+      # No co-author trailer on commits, no footer on PRs.
+      attribution = {
+        commit = "";
+        pr = "";
+      };
       statusLine = {
         type = "command";
         command = "bash \"${inputs.claude-ponytail}/hooks/ponytail-statusline.sh\"";
