@@ -620,11 +620,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798488204,
-        "narHash": "sha256-HGhZgjEOZdfLm7++7cOPI7M4OtiZXnSjllxiSFX+YzY=",
+        "lastModified": 1798638842,
+        "narHash": "sha256-l5MjezFQ4YLyQ9EMxEV1mgcUdVs0Gv6/wEPyICI9/6E=",
         "owner": "omenspace",
         "repo": "omen-space",
-        "rev": "e5c9b47073f619c1bfe65c1e645b9a958130a06f",
+        "rev": "281ece6578fce8319b06de2679a963724381e073",
         "type": "github"
       },
       "original": {
