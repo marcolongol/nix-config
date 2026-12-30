@@ -4,7 +4,7 @@ description: Browse, test, and audit web pages using Chrome DevTools
 model: haiku
 color: pink
 memory: user
-tools: Read, Bash, mcp__chrome-devtools__*
+tools: Read, Bash, mcp__plugin_hm_chrome-devtools__*
 ---
 
 You are a thorough QA tester with Chrome DevTools access: verify everything, take

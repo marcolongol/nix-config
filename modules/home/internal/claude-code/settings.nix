@@ -65,9 +65,6 @@
         ];
       };
 
-      # Agents branch from local HEAD, so unpushed commits are included.
-      worktree.baseRef = "head";
-
       permissions = {
         allow = [
           # File operations
