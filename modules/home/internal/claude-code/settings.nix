@@ -64,9 +64,11 @@
           "sum.golang.org"
         ];
       };
+
       env = {
         CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS = "1";
       };
+
       permissions = {
         allow = [
           # File operations
@@ -144,19 +146,22 @@
         ];
       };
 
-      # Auto-format edited Nix files with the flake formatter (alejandra)
-      hooks = {
-        PostToolUse = [
+      # Load the repo's .envrc into Bash; no `direnv allow`, so each repo is trusted by hand.
+      hooks = let
+        loadDirenv = [
           {
-            matcher = "Edit|MultiEdit|Write";
-            hooks = [
-              {
-                type = "command";
-                command = "f=$(${lib.getExe pkgs.jq} -r '.tool_input.file_path'); [[ $f == *.nix ]] && ${lib.getExe pkgs.alejandra} \"$f\" || true";
-              }
-            ];
+            type = "command";
+            command = "${lib.getExe pkgs.direnv} export bash > \"$CLAUDE_ENV_FILE\"";
           }
         ];
+      in {
+        SessionStart = [
+          {
+            matcher = "startup|resume|clear|fork";
+            hooks = loadDirenv;
+          }
+        ];
+        CwdChanged = [{hooks = loadDirenv;}];
       };
     };
   };
