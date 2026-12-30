@@ -5,7 +5,7 @@
 **My NixOS machines and Home Manager setup, as one flake.**<br>
 Hyprland on the desktop, a new colour scheme with each deploy, and a root that's wiped on every boot.
 
-[![CI](https://img.shields.io/github/actions/workflow/status/marcolongol/nix-config/check-flakes.yaml?branch=main&label=CI&style=for-the-badge)](https://github.com/marcolongol/nix-config/actions/workflows/check-flakes.yaml?query=branch%3Amain)
+[![CI](https://img.shields.io/github/actions/workflow/status/marcolongol/nix-config/ci.yaml?branch=main&label=CI&style=for-the-badge)](https://github.com/marcolongol/nix-config/actions/workflows/ci.yaml?query=branch%3Amain)
 [![License](https://img.shields.io/github/license/marcolongol/nix-config?style=for-the-badge)](LICENSE)
 [![Renovate](https://img.shields.io/badge/renovate-enabled-brightgreen?logo=renovatebot&style=for-the-badge)](https://github.com/marcolongol/nix-config/issues/49)
 [![Built with Nix](https://img.shields.io/badge/built%20with-Nix-5277C3?logo=nixos&logoColor=white&style=for-the-badge)](https://nixos.org)

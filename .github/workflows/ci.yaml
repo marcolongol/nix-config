@@ -10,7 +10,7 @@ on:
       - main
 
 jobs:
-  check_flakes:
+  checks:
     runs-on: ubuntu-latest
     steps:
       - uses: 1password/load-secrets-action/configure@55bb48c218ea7595f76ba4566718d9d09d9ab9c8  # v5
@@ -62,7 +62,7 @@ jobs:
   check:
     name: Check
     if: always()
-    needs: [check_flakes]
+    needs: [checks]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions: {}

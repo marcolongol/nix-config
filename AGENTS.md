@@ -30,7 +30,7 @@ machines, the layout and how hosts, roles, users and profiles fit together.
 
 ## Verify before handing back
 
-Same checks as CI (`.github/workflows/check-flakes.yaml`):
+Same checks as CI (`.github/workflows/ci.yaml`):
 
 ```sh
 nix fmt -- --check .
