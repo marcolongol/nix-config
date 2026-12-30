@@ -28,6 +28,9 @@ in {
       ui-ux-pro-max = inputs.claude-ui-ux-pro-max; # design-system generator (50+ styles, palettes, font pairings)
     };
 
+    # Agent worktrees live inside each repo.
+    programs.git.ignores = [".claude/worktrees/"];
+
     programs.claude-code = {
       enable = true;
 

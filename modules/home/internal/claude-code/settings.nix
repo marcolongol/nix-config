@@ -65,9 +65,8 @@
         ];
       };
 
-      env = {
-        CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS = "1";
-      };
+      # Agents branch from local HEAD, so unpushed commits are included.
+      worktree.baseRef = "head";
 
       permissions = {
         allow = [

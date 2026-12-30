@@ -91,6 +91,14 @@
               command = lib.getExe (pkgs.writeShellScriptBin "lazygit-ai-commit" (builtins.readFile ./lazygit-ai-commit.sh));
               output = "terminal";
             }
+            {
+              # Lazygit's own switch (space) leaves Neovim's cwd behind.
+              key = "<c-g>";
+              context = "worktrees";
+              description = "Open worktree in the parent Neovim";
+              command = ''nvim --server "''${NVIM:?open lazygit from Neovim}" --remote-expr "chdir('{{.SelectedWorktree.Path}}')"'';
+              output = "none";
+            }
           ];
         };
       };
