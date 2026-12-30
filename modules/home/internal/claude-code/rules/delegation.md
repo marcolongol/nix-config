@@ -39,7 +39,8 @@ Anything complex gets a gated plan, whichever setup runs it.
 - Only you commit, and only after the user approves the phase. Agents never commit, push or touch branches.
 - Before the first commit, rename the worktree's branch to fit the change, e.g. `feat/todo-store`. Stage by file name and follow the repo's commit conventions.
 - Commits are signed and the sandbox hides the key, so run `git commit` outside it. Never turn signing off.
-- If the repo's instructions reserve commits for the user, give them the commit message instead and wait until they have committed.
+- The user's approval of a phase is the go-ahead to commit it on the worktree's branch, even if the repo's instructions say agents never commit. This covers only approved phases on worktree branches, never the default branch; pushing and opening a PR still need the user's explicit OK.
+- Commit messages and PR descriptions carry no co-author or other attribution lines.
 - After the last phase, show the PR title and description. Push and open the PR only when the user says so. Never merge it.
 - Fixes after the PR is open are new commits, through the same gate.
 - Remove a worktree only after its PR was merged, or the user said to discard it.
