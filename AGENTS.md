@@ -7,7 +7,9 @@ machines, the layout and how hosts, roles, users and profiles fit together.
 
 - **Declarative only.** Every change goes through this flake. Never `nix profile install`,
   `nix-env`, `nix store add`, `nix-channel` or hand-edits under `/etc` or `~/.config`.
-- **Never commit or push.** Leave changes staged; the owner reviews and commits.
+- **Commit only after the owner approves the change**, signed, on a branch and never on
+  `main`. Until then leave it uncommitted for review. Pushing and opening a PR each need
+  the owner's OK; merging is theirs, as comin deploys `main` to the machines.
 - **Secrets:** `secrets/*.yaml` are sops-encrypted. Never edit them directly or print
   decrypted values; changes go through `sops`. Never put credentials in `.nix` files:
   anything in the store is world-readable.
