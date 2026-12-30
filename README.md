@@ -74,7 +74,7 @@ The full list is in [`hyprland.nix`](roles/desktop/home/hyprland.nix).
 |---|---|---|
 | `nixos-lt` | Laptop | common, comin, laptop, desktop, gaming, docker, nfsClient, syncthing, impermanent (with root wipe) |
 | `nixos-dt` | Desktop | common, comin, desktop, gaming, docker, nfsClient, syncthing, impermanent (with root wipe) |
-| `nixos-omen` | HP Omen 15 laptop, LUKS-encrypted | common, comin, laptop, desktop, gaming, docker, nfsClient, syncthing, homeVpn, impermanent (with root wipe) |
+| `nixos-omen` | HP Omen 15 laptop, LUKS-encrypted | common, comin, laptop, omenSpace, desktop, gaming, docker, nfsClient, syncthing, homeVpn, impermanent (with root wipe) |
 | `nixos-vm` | Throwaway VM for testing | common, comin, desktop, nfsClient |
 | `nixos-wsl` | WSL distro, logs in as `lucas` | common, comin |
 
@@ -106,7 +106,7 @@ Every `.nix` file in these directories is picked up automatically. Adding a role
 profile, package or overlay means adding the file, nothing else. Files under an
 `internal/` folder are used here but not exported for other flakes: they read this
 flake's inputs or hold values specific to these machines. Third-party modules (disko,
-impermanence, stylix, comin, nix-index, sops-nix, nixievim, zen) are listed once in
+impermanence, stylix, comin, nix-index, sops-nix, omen-space, nixievim, zen) are listed once in
 `flake.nix` as `extraNixosModules` / `extraHomeModules`. The `impermanent` and `sops`
 pieces come from omninix, picked by name in `extraRoles` / `extraProfiles`.
 
@@ -176,6 +176,7 @@ Hosts set their monitor layout the same way.
 | `comin` | GitOps: pulls `main` and switches the host, signed commits only; optionally pushes its metrics to Prometheus |
 | `desktop` | Hyprland (UWSM), SDDM, Pipewire, Stylix; home side: Waybar, Rofi, Zen, scripts |
 | `laptop` | power management; home side: battery alerts |
+| `omenSpace` | OMEN Space for HP OMEN/Victus laptops: GUI, CLI, daemon and patched `hp-wmi` (fan control, performance profiles) |
 | `gaming` | Steam, Proton-GE, GameMode; home side: MangoHud, Discord |
 | `docker` | Docker daemon, with automatic pruning |
 | `nfsClient` | NFS automounts per active user |
@@ -248,6 +249,7 @@ omninix = {
 | `roles.syncthing` | `hub.id` and `folders`; `hub.addresses` is optional |
 | `roles.gaming` | `allowUnfree` (Steam, Discord); `openFirewall` opens Steam's ports |
 | `roles.docker`, `roles.laptop` | nothing (laptop assumes Intel) |
+| `roles.omenSpace` | omen-space's NixOS module, and an HP board its driver supports |
 | `profiles.common` | nothing; nixievim if you import its HM module and overlay. Brings zsh, tmux, starship and the Nix tools |
 | `profiles.developer` | `allowUnfree` (Copilot CLI) |
 | `profiles.mail` | your accounts in `accounts.email.accounts`, with `thunderbird.enable` |
@@ -259,7 +261,8 @@ omninix = {
 | `homeModules.tmux` | nothing; `weather` and `autoAttach` are optional |
 | `homeModules.{direnv,git,lang,starship}` | nothing |
 
-In `extraRoles`, `nfsClient` and `homeVpn` go by their file names: `nfs-client` and `home-vpn`.
+In `extraRoles`, `nfsClient`, `homeVpn` and `omenSpace` go by their file names: `nfs-client`,
+`home-vpn` and `omen-space`.
 
 </details>
 

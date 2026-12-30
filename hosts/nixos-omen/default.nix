@@ -4,7 +4,6 @@
   imports = [
     ./disko-config.nix
     ./hardware-config.nix
-    ./omen-space.nix
   ];
 
   roles = {
@@ -14,6 +13,7 @@
       metrics.enable = true;
     };
     laptop.enable = true;
+    omenSpace.enable = true;
     desktop.enable = true;
     nfsClient.enable = true;
     syncthing.enable = true;

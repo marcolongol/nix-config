@@ -170,6 +170,7 @@
           comin = inputs.comin.nixosModules.comin;
           nix-index = inputs.nix-index-database.nixosModules.nix-index;
           sops = inputs.sops-nix.nixosModules.sops;
+          omen-space = inputs.omen-space.nixosModules.default;
         };
         extraHomeModules = {
           nixievim = inputs.nixievim.homeModules.default;
