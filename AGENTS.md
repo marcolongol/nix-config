@@ -8,8 +8,10 @@ machines, the layout and how hosts, roles, users and profiles fit together.
 - **Declarative only.** Every change goes through this flake. Never `nix profile install`,
   `nix-env`, `nix store add`, `nix-channel` or hand-edits under `/etc` or `~/.config`.
 - **Commit only after the owner approves the change**, signed, on a branch and never on
-  `main`. Until then leave it uncommitted for review. Pushing and opening a PR each need
-  the owner's OK; merging is theirs, as comin deploys `main` to the machines.
+  `main`. Until then leave it uncommitted for review. Pushing, opening a PR and merging
+  each need the owner's OK.
+- **Merge locally, as a signed fast-forward**, never on GitHub: its rebase merge drops
+  signatures, and comin, which deploys `main` to the machines, ignores unsigned commits.
 - **Secrets:** `secrets/*.yaml` are sops-encrypted. Never edit them directly or print
   decrypted values; changes go through `sops`. Never put credentials in `.nix` files:
   anything in the store is world-readable.

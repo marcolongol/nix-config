@@ -360,7 +360,8 @@ nixos-rebuild build-vm --flake .#nixos-vm
 ```
 
 - **Deploys:** comin on each host pulls `main` and switches by itself, but only to
-  commits signed with my key.
+  commits signed with my key. PRs, Renovate's included, are therefore merged locally with
+  a signed fast-forward, not with GitHub's button.
 - **Updates:** Renovate opens PRs for flake inputs, GitHub Actions, Claude Code and the k3d
   cluster image; nothing automerges.
 - **CI:** PRs and pushes to `main` check the flake and formatting and evaluate the
