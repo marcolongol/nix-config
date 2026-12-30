@@ -56,7 +56,7 @@ Anything complex gets a gated plan, whichever setup runs it.
 - Merge only when the user says so for that PR, and only with required CI green on the exact commit being merged. Use the repo's normal merge method, unless its default branch needs signed commits.
 - If it does, never use GitHub's merge button or API: its rebase merge drops signatures. Merge locally, outside the sandbox:
   1. Rebase onto the default branch, with `--force-rebase` if any commit is unsigned, since a plain rebase skips commits already up to date.
-  2. Verify every commit's signature with `git log --format='%h %G?'`: only `G` or `U` is fine.
+  2. Verify every commit with `git log --format='%h %G? %GP'`: it must show `G` and the user's own key (`git config user.signingkey`). A valid signature from another key doesn't count.
   3. If the branch changed, push it with `git push --force-with-lease` and wait for CI on the new commit.
   4. Fast-forward the default branch with `git merge --ff-only` and push it; GitHub then marks the PR as merged. Never force-push the default branch.
 
