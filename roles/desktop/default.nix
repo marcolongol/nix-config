@@ -218,16 +218,16 @@
             name = "MesloLGS Nerd Font";
           };
           sansSerif = {
-            package = pkgs.dejavu_fonts;
-            name = "DejaVu Sans";
+            package = pkgs.inter;
+            name = "Inter";
           };
           serif = {
-            package = pkgs.dejavu_fonts;
-            name = "DejaVu Serif";
+            package = pkgs.source-serif;
+            name = "Source Serif 4";
           };
           sizes = {
-            applications = 12;
-            terminal = 9;
+            applications = 10;
+            terminal = 8;
             desktop = 10;
             popups = 10;
           };

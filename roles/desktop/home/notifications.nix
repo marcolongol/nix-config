@@ -15,7 +15,7 @@ in {
     enable = true;
     style = ''
       * {
-        font-family: "DejaVu Sans";
+        font-family: "Inter";
         font-size: 11px;
       }
 
