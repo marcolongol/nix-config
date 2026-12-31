@@ -3,7 +3,7 @@
 # ❄️ nix-config
 
 **My NixOS machines and Home Manager setup, as one flake.**<br>
-Hyprland on the desktop, a new colour scheme with each deploy, and a root that's wiped on every boot.
+Hyprland on the desktop, colours taken from the wallpaper, and a root that's wiped on every boot.
 
 [![CI](https://img.shields.io/github/actions/workflow/status/marcolongol/nix-config/ci.yaml?branch=main&label=CI&style=for-the-badge)](https://github.com/marcolongol/nix-config/actions/workflows/ci.yaml?query=branch%3Amain)
 [![License](https://img.shields.io/github/license/marcolongol/nix-config?style=for-the-badge)](LICENSE)
@@ -36,8 +36,8 @@ directories below and wires hosts, roles, users and profiles together.
 | **Editor, browser** | [nixievim](https://github.com/marcolongol/nixievim), [Zen](https://zen-browser.app) |
 | **Login, boot** | SDDM, Limine, Plymouth |
 
-**The wallpaper sets the theme.** Each new commit picks one from [`wallpapers/`](wallpapers),
-and Stylix recolours everything from the bar to the boot splash to match.
+**The wallpaper sets the theme.** `modules/nixos/internal/site.nix` picks one from
+[`wallpapers/`](wallpapers), and Stylix recolours everything from the bar to the boot splash to match.
 These shots are from `nixos-omen`.
 
 <table>
@@ -97,7 +97,7 @@ modules/nixos/internal/  this flake only: identity, secrets, site values, harmon
 modules/home/      imported for every user (zsh, starship, tmux, git, direnv, languages)
 modules/home/internal/   this flake only: site values, claude-code
 packages/          own packages, available as pkgs.<name> (surfshark, harmony-sase)
-overlays/          nixpkgs overrides (claude-code, freecad)
+overlays/          nixpkgs overrides (claude-code)
 secrets/           sops files: shared.yaml, <host>.yaml, users/<user>.yaml
 wallpapers/        stylix wallpapers
 ```
@@ -267,7 +267,7 @@ In `extraRoles`, `nfsClient`, `homeVpn` and `omenSpace` go by their file names: 
 </details>
 
 Not shared, under `internal/`: my identity and keys, site values (hostname,
-time zone, deploy, NAS, mail server, VPN agents, wallpaper rotation), harmony-sase,
+time zone, deploy, NAS, mail server, VPN agents, printer, wallpaper), harmony-sase,
 and claude-code.
 
 Pin a revision through your lock. Breaking changes to shared pieces are `!`

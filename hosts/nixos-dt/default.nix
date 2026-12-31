@@ -39,7 +39,7 @@
   omninix.hostUsers = {
     lucas = {
       enable = true;
-      extraGroups = ["wheel" "networkmanager" "plugdev" "docker"];
+      extraGroups = ["wheel" "networkmanager" "docker"];
     };
   };
 

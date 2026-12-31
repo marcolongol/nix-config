@@ -70,9 +70,12 @@
       boot.plymouth.enable = true;
 
       # Limine over systemd-boot: its menu is themeable, and stylix's limine target does it.
-      boot.loader.limine = {
-        enable = true;
-        maxGenerations = 10;
+      boot.loader = {
+        efi.canTouchEfiVariables = true;
+        limine = {
+          enable = true;
+          maxGenerations = 10;
+        };
       };
 
       services = {
@@ -156,6 +159,7 @@
       programs.yubikey-touch-detector.enable = true;
 
       security.rtkit.enable = true;
+      hardware.bluetooth.enable = true;
       hardware.graphics.enable = true;
       hardware.keyboard.zsa.enable = true;
       hardware.logitech.wireless.enable = true;

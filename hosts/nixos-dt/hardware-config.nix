@@ -14,9 +14,6 @@
 
   boot = {
     initrd.availableKernelModules = ["xhci_pci" "ahci" "nvme" "usbhid" "usb_storage"];
-    loader = {
-      efi.canTouchEfiVariables = true;
-    };
     kernelModules = ["kvm-amd"];
   };
 
@@ -26,12 +23,5 @@
     enableCorectrl = true;
   };
 
-  hardware = {
-    enableAllFirmware = true;
-
-    bluetooth = {
-      enable = true;
-      powerOnBoot = true;
-    };
-  };
+  hardware.enableAllFirmware = true;
 }

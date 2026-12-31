@@ -36,20 +36,7 @@
 
   omninix.hostUsers.lucas = {
     enable = true;
-    extraGroups = ["wheel" "networkmanager" "plugdev" "docker"];
-  };
-
-  # Networked printer at coworking space (driverless / IPP Everywhere).
-  hardware.printers = {
-    ensurePrinters = [
-      {
-        name = "Epson_ET4950";
-        location = "EpsonSpot";
-        deviceUri = "ipp://EPSONSPOT.local/ipp/print";
-        model = "everywhere";
-      }
-    ];
-    ensureDefaultPrinter = "Epson_ET4950";
+    extraGroups = ["wheel" "networkmanager" "docker"];
   };
 
   # eDP-1: BOE 2560x1600 built-in, 180Hz max; 1.6 scale -> 1600x1000 logical (~197 DPI panel)

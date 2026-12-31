@@ -1,257 +1,88 @@
-# NVIDIA Graphics Module
-# Provides NVIDIA driver configuration with optional hybrid graphics support
+# NVIDIA drivers on top of nixpkgs' module, with optional hybrid graphics (PRIME).
 {
   config,
   lib,
   pkgs,
   ...
-}:
-with lib;
-let
+}: let
   cfg = config.hardware.nvidia-custom;
+  offload = cfg.hybrid.enable && cfg.hybrid.mode == "offload";
+  mkBusId = gpu: example:
+    lib.mkOption {
+      type = lib.types.str;
+      default = "";
+      inherit example;
+      description = "Bus ID of the ${gpu} GPU, from `lspci`.";
+    };
 in {
   options.hardware.nvidia-custom = {
-    enable = mkEnableOption "Enable NVIDIA graphics drivers";
-
-    package = mkOption {
-      type = types.package;
-      default = config.boot.kernelPackages.nvidiaPackages.stable;
-      defaultText = lib.literalExpression "config.boot.kernelPackages.nvidiaPackages.stable";
-      description = "NVIDIA driver package to use";
-    };
+    enable = lib.mkEnableOption "NVIDIA graphics drivers";
 
     powerManagement = {
-      enable = mkOption {
-        type = types.bool;
-        default = false;
-        description = "Enable NVIDIA power management (experimental)";
-      };
-
-      finegrained = mkOption {
-        type = types.bool;
-        default = false;
-        description = "Enable fine-grained power management (RTX 30 series and newer)";
-      };
+      enable = lib.mkEnableOption "saving video memory across suspend";
+      finegrained = lib.mkEnableOption "turning the GPU off when idle (offload mode, Turing and newer)";
     };
 
     hybrid = {
-      enable = mkOption {
-        type = types.bool;
-        default = false;
-        description = "Enable hybrid graphics (NVIDIA Optimus/Prime)";
-      };
+      enable = lib.mkEnableOption "hybrid graphics (NVIDIA Optimus/PRIME)";
 
-      mode = mkOption {
-        type = types.enum ["sync" "offload" "reverse-sync"];
+      mode = lib.mkOption {
+        type = lib.types.enum ["sync" "offload" "reverse-sync"];
         default = "offload";
         description = ''
-          Prime mode:
-          - sync: Always use NVIDIA GPU
-          - offload: Use integrated GPU by default, NVIDIA on demand
-          - reverse-sync: Use NVIDIA as primary, integrated as secondary
+          - sync: always use the NVIDIA GPU
+          - offload: use the integrated GPU, NVIDIA on demand
+          - reverse-sync: use NVIDIA as primary, integrated as secondary
         '';
       };
 
       busId = {
-        nvidia = mkOption {
-          type = types.nullOr types.str;
-          default = null;
-          example = "PCI:1:0:0";
-          description = "Bus ID for NVIDIA GPU (e.g., PCI:1:0:0)";
-        };
-
-        intel = mkOption {
-          type = types.nullOr types.str;
-          default = null;
-          example = "PCI:0:2:0";
-          description = "Bus ID for Intel GPU (e.g., PCI:0:2:0)";
-        };
-
-        amd = mkOption {
-          type = types.nullOr types.str;
-          default = null;
-          example = "PCI:4:0:0";
-          description = "Bus ID for AMD GPU (e.g., PCI:4:0:0)";
-        };
+        nvidia = mkBusId "NVIDIA" "PCI:1:0:0";
+        intel = mkBusId "Intel" "PCI:0:2:0";
+        amd = mkBusId "AMD" "PCI:4:0:0";
       };
-
-      intelBusId = mkOption {
-        type = types.nullOr types.str;
-        default = cfg.hybrid.busId.intel;
-        description = "Deprecated: Use hybrid.busId.intel instead";
-      };
-
-      nvidiaBusId = mkOption {
-        type = types.nullOr types.str;
-        default = cfg.hybrid.busId.nvidia;
-        description = "Deprecated: Use hybrid.busId.nvidia instead";
-      };
-    };
-
-    settings = {
-      modesetting = mkOption {
-        type = types.bool;
-        default = true;
-        description = "Enable kernel modesetting";
-      };
-
-      forceCompositionPipeline = mkOption {
-        type = types.bool;
-        default = false;
-        description = "Force composition pipeline (can help with screen tearing)";
-      };
-
-      useGBM = mkOption {
-        type = types.bool;
-        default = true;
-        description = "Use GBM as the Wayland backend";
-      };
-
-      hardware = {
-        enableRedistributableFirmware = mkOption {
-          type = types.bool;
-          default = true;
-          description = "Enable redistributable firmware";
-        };
-      };
-    };
-
-    blacklistNouveau = mkOption {
-      type = types.bool;
-      default = true;
-      description = "Blacklist nouveau driver";
-    };
-
-    enableCUDA = mkOption {
-      type = types.bool;
-      default = false;
-      description = "Enable CUDA support";
-    };
-
-    enableOpenCL = mkOption {
-      type = types.bool;
-      default = false;
-      description = "Enable OpenCL support";
-    };
-
-    enableVulkan = mkOption {
-      type = types.bool;
-      default = true;
-      description = "Enable Vulkan support";
     };
   };
 
-  config = mkIf cfg.enable {
+  config = lib.mkIf cfg.enable {
     services.xserver.videoDrivers = ["nvidia"];
 
     hardware = {
+      enableRedistributableFirmware = true;
+
       graphics = {
         enable = true;
         enable32Bit = true;
-        extraPackages = with pkgs;
-          mkMerge [
-            (mkIf cfg.enableVulkan [
-              nvidia-vaapi-driver
-              libva-vdpau-driver
-            ])
-            (mkIf cfg.enableOpenCL [ocl-icd opencl-headers])
-          ];
       };
 
       nvidia = {
-        modesetting.enable = cfg.settings.modesetting;
-        powerManagement.enable = cfg.powerManagement.enable;
-        powerManagement.finegrained = cfg.powerManagement.finegrained;
+        modesetting.enable = true;
+        inherit (cfg) powerManagement;
         open = lib.mkDefault false;
-        nvidiaSettings = true;
-        package = cfg.package;
 
-        forceFullCompositionPipeline = cfg.settings.forceCompositionPipeline;
+        prime = lib.mkIf cfg.hybrid.enable {
+          sync.enable = cfg.hybrid.mode == "sync";
+          offload = {
+            enable = offload;
+            enableOffloadCmd = offload;
+          };
+          reverseSync.enable = cfg.hybrid.mode == "reverse-sync";
 
-        prime =
-          mkIf cfg.hybrid.enable {
-            sync.enable = cfg.hybrid.mode == "sync";
-            offload = {
-              enable = cfg.hybrid.mode == "offload";
-              enableOffloadCmd = cfg.hybrid.mode == "offload";
-            };
-            reverseSync.enable = cfg.hybrid.mode == "reverse-sync";
-
-            nvidiaBusId =
-              if cfg.hybrid.busId.nvidia != null
-              then cfg.hybrid.busId.nvidia
-              else cfg.hybrid.nvidiaBusId;
-
-            intelBusId =
-              if cfg.hybrid.busId.intel != null
-              then cfg.hybrid.busId.intel
-              else cfg.hybrid.intelBusId;
-          }
-          // (lib.optionalAttrs (cfg.hybrid.busId.amd != null) {
-            amdgpuBusId = cfg.hybrid.busId.amd;
-          });
+          nvidiaBusId = cfg.hybrid.busId.nvidia;
+          intelBusId = cfg.hybrid.busId.intel;
+          amdgpuBusId = cfg.hybrid.busId.amd;
+        };
       };
-
-      enableRedistributableFirmware =
-        cfg.settings.hardware.enableRedistributableFirmware;
     };
 
     environment = {
-      variables = mkMerge [
-        (mkIf (!cfg.hybrid.enable || cfg.hybrid.mode != "offload") {
-          __GLX_VENDOR_LIBRARY_NAME = "nvidia";
-        })
-        (mkIf cfg.settings.useGBM {GBM_BACKEND = "nvidia-drm";})
-        (mkIf cfg.enableCUDA {
-          CUDA_PATH = "${pkgs.cudatoolkit}";
-          LD_LIBRARY_PATH = lib.mkForce "${pkgs.cudatoolkit}/lib:${pkgs.cudatoolkit.lib}/lib";
-        })
-      ];
-
-      systemPackages = with pkgs;
-        mkMerge [
-          [
-            nvidia-vaapi-driver
-            egl-wayland
-            mesa
-            mesa-demos
-          ]
-          (mkIf cfg.enableCUDA [cudatoolkit cudaPackages.cudnn])
-          (mkIf cfg.enableOpenCL [clinfo opencl-info])
-          (mkIf cfg.enableVulkan [
-            vulkan-tools
-            vulkan-loader
-            vulkan-validation-layers
-          ])
-        ];
+      variables = lib.mkIf (!offload) {__GLX_VENDOR_LIBRARY_NAME = "nvidia";};
+      systemPackages = [pkgs.mesa-demos pkgs.vulkan-tools];
     };
-
-    boot.blacklistedKernelModules = mkIf cfg.blacklistNouveau ["nouveau"];
-
-    boot.kernelParams =
-      ["nvidia-drm.modeset=1"]
-      ++ optionals cfg.settings.useGBM
-      ["nvidia.NVreg_PreserveVideoMemoryAllocations=1"];
 
     # Not in offload mode: initrd loading binds the dGPU before the udev power/control=auto rule
     # runs, so it never runtime-suspends.
     boot.initrd.kernelModules =
-      optionals (!cfg.hybrid.enable || cfg.hybrid.mode != "offload")
-      ["nvidia" "nvidia_modeset" "nvidia_uvm" "nvidia_drm"];
-
-    warnings =
-      optionals (cfg.hybrid.enable
-        && cfg.hybrid.busId.nvidia == null
-        && cfg.hybrid.nvidiaBusId == null) [
-        ''
-          NVIDIA hybrid graphics enabled but no NVIDIA bus ID specified. Use 'lspci | grep -E "(VGA|3D)"' to find the correct bus ID.''
-      ]
-      ++ optionals (cfg.hybrid.enable
-        && cfg.hybrid.busId.intel == null
-        && cfg.hybrid.intelBusId == null
-        && cfg.hybrid.busId.amd == null) [
-        ''
-          NVIDIA hybrid graphics enabled but no integrated GPU bus ID specified. Use 'lspci | grep -E "(VGA|3D)"' to find the correct bus ID.''
-      ];
+      lib.optionals (!offload) ["nvidia" "nvidia_modeset" "nvidia_uvm" "nvidia_drm"];
   };
 }

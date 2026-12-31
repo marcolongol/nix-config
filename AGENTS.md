@@ -47,6 +47,6 @@ nix eval --raw .#homeConfigurations.lucas.activationPackage.drvPath
 
 For a refactor, build `home-files` (or `toplevel`) before and after and diff the
 outputs; a pure refactor should change nothing except store paths that embed the
-flake source (e.g. wallpapers).
+flake source.
 
 Nix builds need the nix daemon, so in a sandboxed agent shell run them unsandboxed.

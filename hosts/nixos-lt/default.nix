@@ -50,21 +50,8 @@
   omninix.hostUsers = {
     lucas = {
       enable = true;
-      extraGroups = ["wheel" "networkmanager" "plugdev" "docker"];
+      extraGroups = ["wheel" "networkmanager" "docker"];
     };
-  };
-
-  # Networked printer at coworking space (driverless / IPP Everywhere).
-  hardware.printers = {
-    ensurePrinters = [
-      {
-        name = "Epson_ET4950";
-        location = "EpsonSpot";
-        deviceUri = "ipp://EPSONSPOT.local/ipp/print";
-        model = "everywhere";
-      }
-    ];
-    ensureDefaultPrinter = "Epson_ET4950";
   };
 
   # Monitor layout

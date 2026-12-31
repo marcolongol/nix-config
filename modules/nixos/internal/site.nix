@@ -2,26 +2,10 @@
 # roles leave to the flake using them. Set on upstream options where they exist.
 {
   config,
-  inputs,
   lib,
   pkgs,
   ...
-}: let
-  # Wallpaper rotation: deterministic pick from ./wallpapers/ based on flake
-  # lastModified. Each comin sync produces a new timestamp -> new index ->
-  # different wallpaper + theme. Pure-Nix friendly, no runtime daemon.
-  wallpaperDir = inputs.self + "/wallpapers";
-  wallpaperFiles = lib.pipe (builtins.readDir wallpaperDir) [
-    (lib.filterAttrs (n: t:
-      t
-      == "regular"
-      && builtins.any (ext: lib.hasSuffix ext (lib.toLower n)) [".jpg" ".jpeg" ".png" ".webp"]))
-    lib.attrNames
-    (builtins.sort builtins.lessThan)
-  ];
-  wallpaperIndex = lib.mod inputs.self.lastModified (builtins.length wallpaperFiles);
-  selectedWallpaper = wallpaperDir + "/${builtins.elemAt wallpaperFiles wallpaperIndex}";
-in {
+}: {
   config = lib.mkMerge [
     (lib.mkIf config.roles.common.enable {
       time.timeZone = "America/New_York";
@@ -42,7 +26,7 @@ in {
     })
 
     (lib.mkIf config.roles.desktop.enable {
-      stylix.image = selectedWallpaper;
+      stylix.image = ../../../wallpapers/24k3ttjep2wh1.png;
 
       programs.surfshark.enable = true;
 
@@ -58,8 +42,21 @@ in {
       };
     })
 
-    # Work VPN only on desktops where some user has the worker profile.
+    # Work VPN and printer only on desktops where some user has the worker profile.
     (lib.mkIf (config.roles.desktop.enable && lib.any (u: config.home-manager.users.${u}.profiles.worker.enable) config.omninix.activeUsers) {
+      # Coworking space printer (driverless / IPP Everywhere); only laptops go there.
+      hardware.printers = lib.mkIf config.roles.laptop.enable {
+        ensurePrinters = [
+          {
+            name = "Epson_ET4950";
+            location = "EpsonSpot";
+            deviceUri = "ipp://EPSONSPOT.local/ipp/print";
+            model = "everywhere";
+          }
+        ];
+        ensureDefaultPrinter = "Epson_ET4950";
+      };
+
       programs.harmony-sase = {
         enable = true;
         # TEMPORARY: macOS-only server-side posture profile hits Linux too.

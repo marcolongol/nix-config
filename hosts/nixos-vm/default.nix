@@ -15,7 +15,7 @@
   omninix.hostUsers = {
     lucas = {
       enable = true;
-      extraGroups = ["wheel" "networkmanager" "plugdev"];
+      extraGroups = ["wheel" "networkmanager"];
     };
   };
 
@@ -30,8 +30,6 @@
     device = "/dev/disk/by-label/boot";
     fsType = "vfat";
   };
-
-  boot.loader.efi.canTouchEfiVariables = true;
 
   # VM can't decrypt SOPS passwords (no host keys at build time); use a
   # throwaway password instead. Local test VM only.

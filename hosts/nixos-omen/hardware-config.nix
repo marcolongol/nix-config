@@ -15,9 +15,6 @@
   ];
 
   boot = {
-    loader = {
-      efi.canTouchEfiVariables = true;
-    };
     initrd.availableKernelModules = ["xhci_pci" "nvme" "usb_storage" "usbhid" "sd_mod"];
     kernelModules = ["kvm-intel"];
   };
@@ -29,7 +26,6 @@
 
     hybrid = {
       enable = true;
-      mode = "offload";
       busId = {
         intel = "PCI:0:2:0"; # Arrow Lake [Intel Graphics]
         nvidia = "PCI:1:0:0"; # GeForce RTX 5070 Max-Q / Mobile
@@ -40,15 +36,6 @@
       enable = true;
       finegrained = true;
     };
-
-    enableCUDA = false;
-    enableVulkan = true;
-
-    settings = {
-      modesetting = true;
-      useGBM = true;
-      forceCompositionPipeline = false;
-    };
   };
 
   # Blackwell (RTX 50) is only supported by the open kernel module.
@@ -58,9 +45,4 @@
   hardware.nvidia.dynamicBoost.enable = true;
 
   hardware.enableAllFirmware = true;
-
-  hardware.bluetooth = {
-    enable = true;
-    powerOnBoot = true;
-  };
 }

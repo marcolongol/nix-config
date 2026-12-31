@@ -72,6 +72,4 @@
       options = ["defaults" "nofail" "x-systemd.automount" "uid=1000" "gid=1000" "umask=0022" "exec"];
     };
   };
-
-  # Wipe root subvolume on boot; old roots kept 30 days in /old_roots.
 }
