@@ -44,7 +44,7 @@ in {
           check_color = "rgb(${c.base0B})";
           fail_color = "rgb(${c.base08})";
           fade_on_empty = false;
-          placeholder_text = "<i>Enter password…</i>";
+          placeholder_text = "<i>$PAMPROMPT</i>";
           fail_text = "<i>$FAIL ($ATTEMPTS)</i>";
         }
       ];

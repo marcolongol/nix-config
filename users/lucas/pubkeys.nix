@@ -4,6 +4,12 @@
     publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINNjIO2jinm2iNpJ3Wkib5FaLwQhcBPcRyPwxoeZQgfb";
   };
 
+  # FIDO2 login credentials, one per YubiKey: pamu2fcfg -n -N -o pam://nix-config -i pam://nix-config
+  u2f = [
+    # YubiKey 5C Nano (primary)
+    "yh5Awlmw+bXCa4zfLYcBjvTc6c8tTOhdY77H9Jl1Wq/3lErmQj+6ElhX5fYc5x97Qu9f92bqHkpFnQv1czCDpw==,JCN5YJ9k9y8LbjZXkgs2VydNjTvbTgr2FkFv6iAwT0kUPxy3rr2XBAlUk8HMcaYD3R0x9AJH5YGw1kanIF1qww==,es256,+presence+pin"
+  ];
+
   gpg = {
     fingerprint = "1818334CEAC35348ED5E30F5DD40CEDB2EEAD4A4";
     publicKey = ''
