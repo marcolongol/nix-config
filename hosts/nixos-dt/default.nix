@@ -17,6 +17,7 @@
 
   roles = {
     common.enable = true;
+    yubikeyLogin.enable = true;
     comin = {
       enable = true;
       metrics.enable = true;
@@ -35,9 +36,6 @@
     gaming.enable = true;
     docker.enable = true;
   };
-
-  # Log in, unlock and authorise with the YubiKey's FIDO2 PIN and a touch.
-  security.pam.u2f.enable = true;
 
   omninix.hostUsers = {
     lucas = {

@@ -73,8 +73,8 @@ The full list is in [`hyprland.nix`](roles/desktop/home/hyprland.nix).
 | Host | What it is | Roles |
 |---|---|---|
 | `nixos-lt` | Laptop | common, comin, laptop, desktop, gaming, docker, nfsClient, syncthing, impermanent (with root wipe) |
-| `nixos-dt` | Desktop | common, comin, desktop, gaming, docker, nfsClient, syncthing, impermanent (with root wipe) |
-| `nixos-omen` | HP Omen 15 laptop, LUKS-encrypted | common, comin, laptop, omenSpace, desktop, gaming, docker, nfsClient, syncthing, homeVpn, impermanent (with root wipe) |
+| `nixos-dt` | Desktop | common, yubikeyLogin, comin, desktop, gaming, docker, nfsClient, syncthing, impermanent (with root wipe) |
+| `nixos-omen` | HP Omen 15 laptop, LUKS-encrypted | common, yubikeyLogin, comin, laptop, omenSpace, desktop, gaming, docker, nfsClient, syncthing, homeVpn, impermanent (with root wipe) |
 | `nixos-vm` | Throwaway VM for testing | common, comin, desktop, nfsClient |
 | `nixos-wsl` | WSL distro, logs in as `lucas` | common, comin |
 
@@ -176,6 +176,7 @@ Hosts set their monitor layout the same way.
 | `comin` | GitOps: pulls `main` and switches the host, signed commits only; optionally pushes its metrics to Prometheus |
 | `desktop` | Hyprland (UWSM), SDDM, Pipewire, Stylix; home side: Waybar, Rofi, Zen, scripts |
 | `laptop` | power management; home side: battery alerts |
+| `yubikeyLogin` | log in, unlock, `sudo` and polkit with a YubiKey's FIDO2 PIN and a touch |
 | `omenSpace` | OMEN Space for HP OMEN/Victus laptops: GUI, CLI, daemon and patched `hp-wmi` (fan control, performance profiles) |
 | `gaming` | Steam, Proton-GE, GameMode; home side: MangoHud, Discord |
 | `docker` | Docker daemon, with automatic pruning |
@@ -246,6 +247,7 @@ omninix = {
 | `roles.desktop` | `allowUnfree` (1Password), stylix's NixOS module and `stylix.image`. zen is used if you import its HM module, chromium otherwise |
 | `roles.nfsClient` | `server` and `shares` |
 | `roles.homeVpn` | `address`, `endpoint`, `publicKey`, `allowedIPs`, and a runtime `privateKeyFile`; `dns` is optional |
+| `roles.yubikeyLogin` | `credentials` for every active user; drop their password yourself if the YubiKey should be the only way in |
 | `roles.syncthing` | `hub.id` and `folders`; `hub.addresses` is optional |
 | `roles.gaming` | `allowUnfree` (Steam, Discord); `openFirewall` opens Steam's ports |
 | `roles.docker`, `roles.laptop` | nothing (laptop assumes Intel) |
@@ -294,13 +296,13 @@ Home Manager secrets decrypt at login through the YubiKey. Without the key plugg
 `systemctl --user start sops-nix.service`.
 
 `nixos-omen` and `nixos-dt` have no login password: the greeter, lock screen, `sudo` and polkit
-take the YubiKey's FIDO2 PIN and a touch (`security.pam.u2f.enable`). `sudo` tries the YubiKey's GPG
+take the YubiKey's FIDO2 PIN and a touch (`roles.yubikeyLogin`). `sudo` tries the YubiKey's GPG
 key first, which also works over SSH through agent forwarding. Each key is registered once,
 under `u2f` in `users/lucas/pubkeys.nix`. If every key is lost, unlock the disk with the LUKS
 passphrase and boot a generation from before the switch, or use a live USB.
 
 Elsewhere, `sudo` and the lock screen accept the YubiKey through `pam_ssh_agent_auth`, with the
-password as fallback. Both are set up in `modules/nixos/internal/identity.nix`. Users are immutable
+password as fallback. That part is in `modules/nixos/internal/identity.nix`. Users are immutable
 (`users.mutableUsers = false`) on every host with the `sops` role.
 
 ## Impermanence

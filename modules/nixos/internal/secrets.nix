@@ -6,8 +6,8 @@
 }: let
   # Without the sops role the host can't decrypt passwords; set them with `passwd`.
   users = lib.optionals config.roles.sops.enable config.omninix.activeUsers;
-  # pam_u2f hosts get no password, which with mutableUsers = false locks it.
-  passwordUsers = lib.optionals (!config.security.pam.u2f.enable) users;
+  # roles.yubikeyLogin hosts get no password, which with mutableUsers = false locks it.
+  passwordUsers = lib.optionals (!config.roles.yubikeyLogin.enable) users;
   dir = ../../../secrets;
 in {
   roles.sops = {
