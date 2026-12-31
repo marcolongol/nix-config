@@ -462,11 +462,11 @@
         "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1797970991,
-        "narHash": "sha256-1ZfzHqU09W2X8fCzQC7U2N1g9H0D9L6IVIdYu5LRgvA=",
+        "lastModified": 1798700209,
+        "narHash": "sha256-nnsaf95wamHhkmD0GmpAOui3T66JM2+WqQoTg1Je4og=",
         "owner": "marcolongol",
         "repo": "nixievim",
-        "rev": "605ce3d91346f06074b6190170754a6168b72639",
+        "rev": "a5e829362479a504a3e4719ebe9d44acbf04699f",
         "type": "github"
       },
       "original": {
