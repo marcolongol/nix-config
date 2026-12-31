@@ -26,7 +26,7 @@
     ];
 
     omninix.persistence.directories = [
-      ".config/Discord"
+      ".config/discord"
       ".local/share/Steam"
     ];
   };
