@@ -284,7 +284,7 @@ the role and sets the login password, and `users/lucas/secrets.nix` enables the 
 |---|---|---|
 | `secrets/shared.yaml` | `nixos-lt`, `nixos-dt`, `nixos-omen` (SSH host key, as age), and me (YubiKey GPG) | secrets all hosts need |
 | `secrets/<host>.yaml` | that host, and me | the host's own secrets (its default sops file) |
-| `secrets/users/lucas.yaml` | the same three hosts, and me | my login password (`hashed-password`), plus Home Manager secrets |
+| `secrets/users/lucas.yaml` | the same three hosts, and me | my login password (`hashed-password`, only used by `nixos-lt`), plus Home Manager secrets |
 
 Who can decrypt what is in [`.sops.yaml`](.sops.yaml). `nixos-vm` and `nixos-wsl` have no
 key there: the VM uses a throwaway password, and WSL keeps the `sops` role off,
@@ -293,8 +293,14 @@ so `lucas` has no password until you run `wsl -u root passwd lucas`.
 Home Manager secrets decrypt at login through the YubiKey. Without the key plugged in they stay empty until
 `systemctl --user start sops-nix.service`.
 
-`sudo` and the lock screen also accept the YubiKey through `pam_ssh_agent_auth`
-(`modules/nixos/internal/identity.nix`), with the password as fallback. Users are immutable
+`nixos-omen` and `nixos-dt` have no login password: the greeter, lock screen, `sudo` and polkit
+take the YubiKey's FIDO2 PIN and a touch (`security.pam.u2f.enable`). `sudo` tries the YubiKey's GPG
+key first, which also works over SSH through agent forwarding. Each key is registered once,
+under `u2f` in `users/lucas/pubkeys.nix`. If every key is lost, unlock the disk with the LUKS
+passphrase and boot a generation from before the switch, or use a live USB.
+
+Elsewhere, `sudo` and the lock screen accept the YubiKey through `pam_ssh_agent_auth`, with the
+password as fallback. Both are set up in `modules/nixos/internal/identity.nix`. Users are immutable
 (`users.mutableUsers = false`) on every host with the `sops` role.
 
 ## Impermanence

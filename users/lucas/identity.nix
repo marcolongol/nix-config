@@ -73,6 +73,10 @@ in {
     };
 
     # settings replaces matchBlocks; keys are upstream ssh_config directives.
-    ssh.settings."github.com".User = "git";
+    ssh.settings = {
+      # sudo there authenticates against the YubiKey plugged in here; root on a host can use a forwarded agent, so only mine.
+      "nixos-*".ForwardAgent = true;
+      "github.com".User = "git";
+    };
   };
 }

@@ -1,4 +1,4 @@
-# Host secrets from ./secrets, and each repo user's login password.
+# Host secrets from ./secrets, and each repo user's login password where the YubiKey doesn't replace it.
 {
   config,
   lib,
@@ -6,6 +6,8 @@
 }: let
   # Without the sops role the host can't decrypt passwords; set them with `passwd`.
   users = lib.optionals config.roles.sops.enable config.omninix.activeUsers;
+  # pam_u2f hosts get no password, which with mutableUsers = false locks it.
+  passwordUsers = lib.optionals (!config.security.pam.u2f.enable) users;
   dir = ../../../secrets;
 in {
   roles.sops = {
@@ -19,12 +21,12 @@ in {
         key = "hashed-password";
         neededForUsers = true;
       })
-    users);
+    passwordUsers);
 
   users = lib.mkIf (users != []) {
     # The password in the config always wins; `passwd` changes don't stick.
     mutableUsers = false;
-    users = lib.genAttrs users (name: {
+    users = lib.genAttrs passwordUsers (name: {
       hashedPasswordFile = config.sops.secrets."user-password-${name}".path;
     });
   };
