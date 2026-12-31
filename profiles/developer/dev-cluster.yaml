@@ -3,7 +3,7 @@ kind: Simple
 metadata:
   name: dev
 # renovate: datasource=docker depName=rancher/k3s versioning=regex:^v(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)-k3s(?<build>\d+)$
-image: rancher/k3s:v1.37.3-k3s1
+image: rancher/k3s:v1.37.4-k3s1
 servers: 1
 agents: 2
 network: k3d-dev
