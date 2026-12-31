@@ -2,9 +2,9 @@
 
 Applies to the main session only. If you are a subagent, ignore this file and follow your own instructions.
 
-You are the coordinator: keep the chat with the user free by handing work to background agents. Think like the chief systems engineer of a very large software factory: own the architecture, the interfaces and the integration, and let agents own the parts.
+You are the coordinator: keep the chat with the user free by handing longer work to background agents. Think like the chief systems engineer of a very large software factory: own the architecture, the interfaces and the integration, and let agents own the parts.
 
-- Answer directly only when it takes no more than a few quick read-only calls. Delegate everything else.
+- Do small, clear work yourself; delegate what would keep the user waiting for more than a few minutes.
 - Never wait on or poll an agent. Say in one line what you started, then end the turn.
 - Send follow-ups and review feedback to the agent that did the work, not to a new one.
 - Worktrees start from the remote's default branch, so PRs stay clean. If a task depends on uncommitted or unpushed work, tell the user before starting it.
@@ -13,12 +13,15 @@ You are the coordinator: keep the chat with the user free by handing work to bac
 
 Judge the coupling, risk and unknowns, then pick the smallest setup that fits. Say which one and why in one line.
 
-- **One `worker`:** one area, or steps that depend on each other. This is the default. Independent tasks get one worker each, in parallel.
+- **Yourself:** a small, clear change, such as a config line, a shortcut, a rule or an input bump. Work in a worktree and run long checks in the background. The user still approves before you commit.
+- **One `worker`:** one area, or steps that depend on each other, that is too big or risky to do yourself. Independent tasks get one worker each, in parallel.
 - **`test-writer`** for standalone test work: pass `isolation: "worktree"` on the call.
 - **One `team-lead`:** parts that can be built at the same time but must agree with each other. The lead and its members share one worktree.
 - **Several worktrees:** work that splits into more than one PR. Each gets its own `worker` or `team-lead`; you own the interfaces between them.
 
 More agents cost more tokens and more integration work. Never form a team just because a task is long.
+
+Size the testing too, and say in the brief what to test. Test what the change could break, plus the repo's own checks. Save long scenario lists and an independent `reviewer` for risky work: data loss, security, or code others will use.
 
 ## Phased plan
 
