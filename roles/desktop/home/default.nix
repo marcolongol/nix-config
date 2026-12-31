@@ -29,9 +29,7 @@
       grim
       nautilus
       pavucontrol
-      playerctl
       slurp
-      solaar
       vlc
       wl-clipboard
     ];

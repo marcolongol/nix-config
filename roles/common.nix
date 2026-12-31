@@ -38,15 +38,10 @@
         ncdu
         unzip
         zip
-        vim
-        git
         curl
         wget
-        htop
         tree
-        pfetch
         sops
-        yubikey-manager
         notepad-next
         nix-output-monitor
         nvd
@@ -86,13 +81,11 @@
         # Mounting is on request (udiskie on the desktop); no devmon, which
         # mounts any drive as soon as it's plugged in, even while locked.
         udisks2.enable = true;
-        pcscd.enable = true;
         # Cap journal size and retention (docker logs ship here too).
         journald.settings.Journal = {
           SystemMaxUse = "2G";
           MaxRetentionSec = "1month";
         };
-        udev.packages = [pkgs.yubikey-personalization];
       };
 
       boot.zfs.forceImportRoot = false;
@@ -137,6 +130,11 @@
           enable = true;
           enableSSHSupport = true;
         };
+        git.enable = true;
+        htop.enable = true;
+        vim.enable = true;
+        # Also enables pcscd and the YubiKey udev rules.
+        yubikey-manager.enable = true;
         zsh.enable = true;
       };
 

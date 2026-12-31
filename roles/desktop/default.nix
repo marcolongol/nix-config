@@ -32,7 +32,6 @@
         '')
         pkgs.bibata-cursors
         pkgs.playerctl
-        pkgs.seahorse
       ];
 
       programs = {
@@ -53,6 +52,7 @@
           polkitPolicyOwners = config.omninix.activeUsers;
         };
 
+        seahorse.enable = true;
         solaar.enable = true; # was hardware.logitech.wireless.enableGraphical
       };
 
@@ -81,6 +81,8 @@
         # every boot. The login keyring is unlocked by the SDDM password via
         # pam_gnome_keyring (enabled below). seahorse is the GUI to inspect it.
         gnome.gnome-keyring.enable = true;
+        # Trash, network shares and phones (MTP) in Nautilus.
+        gvfs.enable = true;
         printing = {
           enable = lib.mkDefault true;
           # Auto-discover IPP/mDNS printers on the current LAN. Pairs with
