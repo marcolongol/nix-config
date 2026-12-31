@@ -13,7 +13,7 @@ Hyprland on the desktop, colours taken from the wallpaper, and a root that's wip
 
 [Desktop](#desktop) · [Machines](#machines) · [Layout](#layout) · [How it fits](#how-it-fits-together) · [Reuse](#reuse-my-roles) · [Secrets](#secrets) · [YubiKey login](#yubikey-login) · [New machine](#adding-a-machine) · [Day to day](#day-to-day)
 
-<img src=".github/assets/desktop.webp" alt="Hyprland desktop with Neovim, fastfetch and btop, themed from a snowy mountain wallpaper" width="100%">
+<img src=".github/assets/desktop.webp" alt="Hyprland desktop with Neovim, fastfetch and btop, themed from an autumn forest wallpaper" width="100%">
 
 </div>
 
@@ -36,8 +36,9 @@ directories below and wires hosts, roles, users and profiles together.
 | **Editor, browser** | [nixievim](https://github.com/marcolongol/nixievim), [Zen](https://zen-browser.app) |
 | **Login, boot** | SDDM, Limine, Plymouth |
 
-**The wallpaper sets the theme.** `modules/nixos/internal/site.nix` picks one from
-[`wallpapers/`](wallpapers), and Stylix recolours everything from the bar to the boot splash to match.
+**The wallpaper sets the theme.** It's fixed: `stylix.image` in `modules/nixos/internal/site.nix`
+points at one file in [`wallpapers/`](wallpapers). Change that line, and Stylix recolours
+everything from the bar to the boot splash to match.
 These shots are from `nixos-omen`.
 
 <table>
@@ -73,7 +74,7 @@ The full list is in [`hyprland.nix`](roles/desktop/home/hyprland.nix).
 | Host | What it is | Roles |
 |---|---|---|
 | `nixos-lt` | Laptop | common, comin, laptop, desktop, gaming, docker, nfsClient, syncthing, impermanent (with root wipe) |
-| `nixos-dt` | Desktop | common, yubikeyLogin, comin, desktop, gaming, docker, nfsClient, syncthing, impermanent (with root wipe) |
+| `nixos-dt` | Desktop, LUKS-encrypted | common, yubikeyLogin, comin, desktop, gaming, docker, nfsClient, syncthing, impermanent (with root wipe) |
 | `nixos-omen` | HP Omen 15 laptop, LUKS-encrypted | common, yubikeyLogin, comin, laptop, omenSpace, desktop, gaming, docker, nfsClient, syncthing, homeVpn, impermanent (with root wipe) |
 | `nixos-vm` | Throwaway VM for testing | common, comin, desktop, nfsClient |
 | `nixos-wsl` | WSL distro, logs in as `lucas` | common, comin |
@@ -261,10 +262,10 @@ omninix = {
 | `nixosModules.cloudflare-tunnel` | `tunnelId`, `domain`, and a runtime `credentialsFile` |
 | `homeModules.zsh` | nothing; note that it aliases cat, top, du and ps |
 | `homeModules.tmux` | nothing; `weather` and `autoAttach` are optional |
-| `homeModules.{direnv,git,lang,starship}` | nothing |
+| `homeModules.{direnv,git,lang,session-path,starship}` | nothing |
 
-In `extraRoles`, `nfsClient`, `homeVpn` and `omenSpace` go by their file names: `nfs-client`,
-`home-vpn` and `omen-space`.
+In `extraRoles`, `nfsClient`, `homeVpn`, `omenSpace` and `yubikeyLogin` go by their file names:
+`nfs-client`, `home-vpn`, `omen-space` and `yubikey-login`.
 
 </details>
 

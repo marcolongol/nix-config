@@ -81,8 +81,7 @@
       services = {
         # Secret Service daemon (org.freedesktop.secrets). Apps like Anytype
         # (via libsecret) persist their vault key here instead of prompting
-        # every boot. The login keyring is unlocked by the SDDM password via
-        # pam_gnome_keyring (enabled below). seahorse is the GUI to inspect it.
+        # every boot. seahorse is the GUI to inspect it.
         gnome.gnome-keyring.enable = true;
         # Trash, network shares and phones (MTP) in Nautilus.
         gvfs.enable = true;
@@ -152,7 +151,6 @@
         };
       };
 
-      # Unlock the login keyring with the password typed at the SDDM greeter.
       security.pam.services.sddm.enableGnomeKeyring = true;
 
       # Desktop notification while the YubiKey waits for a touch (GPG sign, SSH, sudo).
