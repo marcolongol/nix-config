@@ -25,12 +25,6 @@ in {
       defaultText = lib.literalExpression "pkgs.callPackage <nix-config>/packages/surfshark.nix {}";
       description = "The Surfshark package to use.";
     };
-
-    enableKillSwitch = lib.mkOption {
-      type = lib.types.bool;
-      default = true;
-      description = "Whether to allow Surfshark's iptables-based kill switch.";
-    };
   };
 
   config = lib.mkIf cfg.enable {
@@ -40,21 +34,6 @@ in {
 
     networking.wireguard.enable = lib.mkDefault true;
     boot.kernelModules = ["wireguard"];
-
-    security.wrappers = lib.mkIf cfg.enableKillSwitch {
-      iptables = {
-        source = "${pkgs.iptables}/bin/iptables";
-        capabilities = "cap_net_admin+ep";
-        owner = "root";
-        group = "root";
-      };
-      ip6tables = {
-        source = "${pkgs.iptables}/bin/ip6tables";
-        capabilities = "cap_net_admin+ep";
-        owner = "root";
-        group = "root";
-      };
-    };
 
     environment.variables.GI_TYPELIB_PATH = giTypelibPath;
 

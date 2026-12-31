@@ -2,12 +2,11 @@
  * Glass theme — matches the waybar glassmorphism look.
  * Hyprland's blur layer adds the actual backdrop blur; rasi just sets
  * translucent backgrounds and layered borders. The colours (@bg-base, @accent, …)
- * come from the stylix palette, prepended in default.nix.
+ * and fonts come from stylix, prepended in default.nix.
  */
 
 * {
     border-light:   #ffffff22;
-    font:           "JetBrainsMono Nerd Font 11";
     background-color: transparent;
     text-color:     @fg;
 }
@@ -43,7 +42,7 @@ inputbar {
 
 prompt {
     text-color: @accent;
-    font:       "JetBrainsMono Nerd Font Bold 11";
+    font:       @font-bold;
 }
 
 entry {

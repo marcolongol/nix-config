@@ -34,7 +34,6 @@
           github.com:
             user: marcolongol
             oauth_token: ${config.sops.placeholder.github-pat}
-            git_protocol: https
         '';
         mode = "0600";
       };

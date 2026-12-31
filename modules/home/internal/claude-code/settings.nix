@@ -128,7 +128,7 @@
           "mcp__plugin_hm_github__*"
           "mcp__plugin_hm_context7__*"
           "mcp__plugin_hm_mcp-nixos__*"
-          "mcp__chrome-devtools__*"
+          "mcp__plugin_hm_chrome-devtools__*"
 
           # Agents
           "Agent"

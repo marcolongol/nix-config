@@ -3,7 +3,6 @@
 {
   config,
   lib,
-  pkgs,
   ...
 }: let
   cfg = config.roles.nfsClient;
@@ -12,6 +11,7 @@
     "x-systemd.automount"
     "noauto"
     "x-systemd.idle-timeout=600"
+    # Deliberately short: starship stats ~ and would hang each prompt while the server is unreachable.
     "x-systemd.mount-timeout=100ms"
     "_netdev"
     "rw"
@@ -50,10 +50,6 @@ in {
       }
     ];
 
-    services.rpcbind.enable = true;
-    boot.supportedFilesystems = ["nfs"];
-    boot.kernelModules = ["nfs"];
-
     # Persist NFS state for file locking and state monitoring
     omninix.persistence.directories = ["/var/lib/nfs"];
 
@@ -74,7 +70,5 @@ in {
         config.omninix.activeUsers
       )
     );
-
-    environment.systemPackages = with pkgs; [nfs-utils];
   };
 }

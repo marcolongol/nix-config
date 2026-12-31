@@ -38,7 +38,7 @@
       # Uses current kubeconfig context; read-only so it can't mutate clusters
       kubernetes = {
         command = "${pkgs.nodejs}/bin/npx";
-        args = ["-y" "kubernetes-mcp-server@0.2.0" "--read-only"];
+        args = ["-y" "kubernetes-mcp-server@0.2.0" "--config" "${pkgs.writeText "kubernetes-mcp.toml" "read_only = true"}"];
       };
 
       # Talks to the local docker socket (DOCKER_HOST if set)

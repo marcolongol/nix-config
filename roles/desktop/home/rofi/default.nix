@@ -4,6 +4,7 @@
   ...
 }: let
   c = config.lib.stylix.colors.withHashtag;
+  font = config.stylix.fonts.monospace.name;
 in {
   # Stylix's rofi theme is flat; ours is glass.rasi, palette still from stylix.
   stylix.targets.rofi.enable = false;
@@ -24,6 +25,8 @@ in {
           accent-soft: ${c.base0D}33;
           accent-bold: bold ${c.base0D};
           urgent-color: ${c.base08};
+          font: "${font} 11";
+          font-bold: "${font} Bold 11";
         }
       ''
       + builtins.readFile ./glass.rasi));

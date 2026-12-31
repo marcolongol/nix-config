@@ -61,6 +61,9 @@
       };
     };
 
+    # GameMode's polkit rule only lets this group change the governor and GPU clocks.
+    users.users = lib.genAttrs config.omninix.activeUsers (_: {extraGroups = ["gamemode"];});
+
     # systemd ignores PAM limits
     systemd.user.settings.Manager = {
       DefaultLimitNOFILE = "2097152:2097152";

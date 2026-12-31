@@ -1,4 +1,4 @@
-# tmux with vi keys, a powerline status bar and session restore. Optional:
+# tmux with vi keys and a powerline status bar. Optional:
 # a weather segment (open-meteo) and auto-attaching every zsh.
 {
   config,
@@ -37,7 +37,7 @@
     '';
 in {
   options.shell.tmux = {
-    enable = lib.mkEnableOption "tmux (vi keys, powerline status bar, resurrect/continuum)";
+    enable = lib.mkEnableOption "tmux (vi keys, powerline status bar)";
     autoAttach = lib.mkEnableOption "starting every interactive zsh in its own tmux session";
     weather = lib.mkOption {
       type = lib.types.nullOr (lib.types.submodule {
@@ -73,13 +73,6 @@ in {
         plugins = with pkgs.tmuxPlugins; [
           sensible
           vim-tmux-navigator
-          resurrect
-          {
-            plugin = continuum;
-            extraConfig = ''
-              set -g @continuum-restore 'on'
-            '';
-          }
         ];
         extraConfig = ''
           set -g base-index 1
@@ -104,7 +97,6 @@ in {
           set -g status-right "${sep_l} ${lib.optionalString (cfg.weather != null) "#(${weatherScript cfg.weather}) ${sep_l} "}%H:%M  %d %b "
 
           # Window navigation
-          bind -n M-0 select-window -t 0
           bind -n M-1 select-window -t 1
           bind -n M-2 select-window -t 2
           bind -n M-3 select-window -t 3
@@ -123,9 +115,5 @@ in {
         fi
       '';
     };
-
-    omninix.persistence.directories = [
-      ".local/share/tmux"
-    ];
   };
 }

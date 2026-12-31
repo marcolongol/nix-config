@@ -142,7 +142,11 @@
   },
   "temperature": {
     "interval": 3,
-    "hwmon-path-abs": "/sys/devices/platform/coretemp.0/hwmon",
+    // Intel coretemp, then AMD k10temp; waybar uses the first that exists.
+    "hwmon-path-abs": [
+      "/sys/devices/platform/coretemp.0/hwmon",
+      "/sys/devices/pci0000:00/0000:00:18.3/hwmon"
+    ],
     "input-filename": "temp1_input",
     "critical-threshold": 90,
     "format": "<span color='#a3c5f0'></span>  {temperatureC}°C",
@@ -156,12 +160,12 @@
     "on-click": "ghostty -e btop"
   },
   "custom/gpu-temp": {
-    // nvidia-smi wakes the dGPU from D3cold; poll every 5 min.
+    // nvidia-smi wakes the dGPU from D3cold; poll every 5 min. No output (no NVIDIA GPU) hides the module.
     "interval": 300,
-    "exec": "nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader,nounits 2>/dev/null || echo 'N/A'",
+    "exec": "nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader,nounits 2>/dev/null",
     "format": "<span color='#d9a3c5'></span>  {}°C",
     "tooltip": true,
-    "tooltip-format": "NVIDIA RTX 4060 GPU Temperature: {}°C\nClick to open nvidia-smi",
+    "tooltip-format": "NVIDIA GPU Temperature: {}°C\nClick to open nvidia-smi",
     "on-click": "ghostty -e nvidia-smi -l 1"
   },
   "custom/weather": {
@@ -365,43 +369,11 @@
     "interval": 2,
     "format": "{volume}% {icon}",
     "format-muted": "󰖁 {volume}%",
-    "format-icons": {
-      "headphone": [
-        "󰋋",
-        "󰋋",
-        "󰋋"
-      ],
-      "hands-free": [
-        "󰋋",
-        "󰋋",
-        "󰋋"
-      ],
-      "headset": [
-        "󰋋",
-        "󰋋",
-        "󰋋"
-      ],
-      "phone": [
-        "󰄜",
-        "󰄜",
-        "󰄜"
-      ],
-      "portable": [
-        "󰄜",
-        "󰄜",
-        "󰄜"
-      ],
-      "car": [
-        "󰄞",
-        "󰄞",
-        "󰄞"
-      ],
-      "default": [
-        "󰕿",
-        "󰖀",
-        "󰕾"
-      ]
-    },
+    "format-icons": [
+      "󰕿",
+      "󰖀",
+      "󰕾"
+    ],
     "states": {
       "muted": 0,
       "low": 30,
@@ -429,7 +401,6 @@
       "high": 75
     },
     "scroll-step": 5.0,
-    "on-click": "brightnessctl set 50%",
-    "tooltip-format": "Brightness: {percent}%\nScroll: adjust brightness\nClick: set to 50%"
+    "tooltip-format": "Brightness: {percent}%\nScroll: adjust brightness"
   }
 }
