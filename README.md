@@ -11,7 +11,7 @@ Hyprland on the desktop, colours taken from the wallpaper, and a root that's wip
 [![Built with Nix](https://img.shields.io/badge/built%20with-Nix-5277C3?logo=nixos&logoColor=white&style=for-the-badge)](https://nixos.org)
 [![nixpkgs](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmarcolongol%2Fnix-config%2Fmain%2Fflake.lock&query=%24.nodes.nixpkgs.original.ref&label=nixpkgs&logo=nixos&logoColor=white&color=5277C3&style=for-the-badge)](flake.nix)
 
-[Desktop](#desktop) · [Machines](#machines) · [Layout](#layout) · [How it fits](#how-it-fits-together) · [Reuse](#reuse-my-roles) · [Secrets](#secrets) · [New machine](#adding-a-machine) · [Day to day](#day-to-day)
+[Desktop](#desktop) · [Machines](#machines) · [Layout](#layout) · [How it fits](#how-it-fits-together) · [Reuse](#reuse-my-roles) · [Secrets](#secrets) · [YubiKey login](#yubikey-login) · [New machine](#adding-a-machine) · [Day to day](#day-to-day)
 
 <img src=".github/assets/desktop.webp" alt="Hyprland desktop with Neovim, fastfetch and btop, themed from a snowy mountain wallpaper" width="100%">
 
@@ -295,15 +295,56 @@ so `lucas` has no password until you run `wsl -u root passwd lucas`.
 Home Manager secrets decrypt at login through the YubiKey. Without the key plugged in they stay empty until
 `systemctl --user start sops-nix.service`.
 
-`nixos-omen` and `nixos-dt` have no login password: the greeter, lock screen, `sudo` and polkit
-take the YubiKey's FIDO2 PIN and a touch (`roles.yubikeyLogin`). `sudo` tries the YubiKey's GPG
-key first, which also works over SSH through agent forwarding. Each key is registered once,
-under `u2f` in `users/lucas/pubkeys.nix`. If every key is lost, unlock the disk with the LUKS
-passphrase and boot a generation from before the switch, or use a live USB.
+Users are immutable (`users.mutableUsers = false`) on every host with the `sops` role.
+
+## YubiKey login
+
+`nixos-omen` and `nixos-dt` have no login password (`roles.yubikeyLogin`). The greeter, lock
+screen, `sudo` and polkit take the YubiKey's FIDO2 PIN and a touch. `sudo` tries the YubiKey's
+GPG key first, which also works over SSH through agent forwarding.
 
 Elsewhere, `sudo` and the lock screen accept the YubiKey through `pam_ssh_agent_auth`, with the
-password as fallback. That part is in `modules/nixos/internal/identity.nix`. Users are immutable
-(`users.mutableUsers = false`) on every host with the `sops` role.
+password as fallback. That part is in `modules/nixos/internal/identity.nix`.
+
+**Adding a key.** Plug in only that key, then:
+
+1. Set a FIDO2 PIN if it has none: `ykman fido access change-pin`.
+2. In `nix shell nixpkgs#pam_u2f`, run the `pamu2fcfg` command from `users/lucas/pubkeys.nix`.
+   Add its output there under `u2f`, without the leading colon. One registration works on every host.
+3. On each LUKS host, enroll it for the disk too, using the LUKS passphrase:
+   `sudo systemd-cryptenroll --fido2-device=auto <LUKS partition>`.
+
+**Removing a lost key.** Delete its line under `u2f`. On each LUKS host, find its slot with
+`sudo systemd-cryptenroll <LUKS partition>`, then run that again with `--wipe-slot=<slot>`.
+Never wipe the `password` slot: that's the passphrase.
+
+> [!CAUTION]
+> `ykman fido reset` voids the key's logins, disk unlock and passkeys. Never run it on a key in use.
+
+**Stuck at the lock screen?** After three wrong PINs in a row the key refuses even the right one:
+unplug it, plug it back in and try again. Otherwise press <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>F3</kbd>,
+log in as `lucas` with the key and run `pkill -USR1 hyprlock`.
+
+<details>
+<summary><b>Every key lost</b></summary>
+<br>
+
+You need the LUKS passphrase and a NixOS ISO. Boot entries from before the switch still take the
+password, but they get cleaned up over time.
+
+1. Boot the ISO, clone this repo, and in `hosts/<name>/default.nix` turn off `yubikeyLogin` and
+   `comin`. With `comin` on, the host would go back to `main` and drop the password again.
+2. Mount the disks and reinstall the system. Use `--mode mount`: the other modes can erase the disk.
+   ```bash
+   sudo disko --mode mount hosts/<name>/disko-config.nix
+   sudo nixos-install --no-root-passwd --flake .#<name>
+   ```
+3. Reboot, unlock the disk with the passphrase and log in with the password behind
+   `hashed-password` in `secrets/users/lucas.yaml`.
+4. Register a new key, then turn both roles back on. If the GPG key is gone too, replace it in
+   `pubkeys.nix` and `.sops.yaml` first: `comin` only accepts commits signed with it.
+
+</details>
 
 ## Impermanence
 
@@ -329,7 +370,7 @@ How the wipe works, its safety checks, and live-USB recovery:
 > [rollout steps](https://github.com/marcolongol/omninix/blob/main/docs/impermanence.md#rolling-it-out-on-a-running-machine-%EF%B8%8F).
 
 <details>
-<summary><b>Show the five steps</b></summary>
+<summary><b>Show the six steps</b></summary>
 <br>
 
 1. **Host config.** Create `hosts/<name>/default.nix` plus `disko-config.nix`,
@@ -355,6 +396,9 @@ How the wipe works, its safety checks, and live-USB recovery:
 5. **Then the wipe.** The `impermanent` role already keeps the SSH host keys and
    `/etc/machine-id` in `/persist`. Reboot, check that the password works and that
    `sudo ls /run/secrets-for-users` lists it, then enable `impermanent.wipe`.
+6. **YubiKey login last**, and only on an encrypted disk. Set the Login keyring's password to
+   blank, as nothing types it at login any more, then enable `yubikeyLogin`. It removes the
+   password, so try it with `sudo nixos-rebuild test --flake .#<name>` before pushing.
 
 </details>
 
