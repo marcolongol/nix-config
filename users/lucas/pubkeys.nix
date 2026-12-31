@@ -8,6 +8,8 @@
   u2f = [
     # YubiKey 5C Nano (primary)
     "yh5Awlmw+bXCa4zfLYcBjvTc6c8tTOhdY77H9Jl1Wq/3lErmQj+6ElhX5fYc5x97Qu9f92bqHkpFnQv1czCDpw==,JCN5YJ9k9y8LbjZXkgs2VydNjTvbTgr2FkFv6iAwT0kUPxy3rr2XBAlUk8HMcaYD3R0x9AJH5YGw1kanIF1qww==,es256,+presence+pin"
+    # YubiKey 5C (backup)
+    "7ZgD/gjqj73ciZeesExRXF5ob1kCAkPOcPQBbJWqtFnmMgc4dnYWnfHw7JhIzNqCsGTuW1KGrldLW2PfHA5U2Q==,+XDbFCTmDSbuHZyjnWDTLq7adYgX6sW5LibpnuNXJyJyFpwmwwmvNz453MEHvZeQLXLxL+CaPOcmB/PXyL8wug==,es256,+presence+pin"
   ];
 
   gpg = {
