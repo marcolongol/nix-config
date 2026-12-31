@@ -1,4 +1,8 @@
-{config, ...}: let
+{
+  config,
+  osConfig ? {},
+  ...
+}: let
   c = config.lib.stylix.colors;
 in {
   # Full custom lock styling below replaces stylix's default background.
@@ -9,10 +13,8 @@ in {
     settings = {
       general = {
         hide_cursor = true;
-        # No grace by default: locking before sleep must ask for the password
-        # on resume. Only the idle lock below gets a short grace.
-        grace = 0;
-        ignore_empty_input = true;
+        # YubiKey login starts with a bare Enter.
+        ignore_empty_input = !(osConfig.roles.yubikeyLogin.enable or false);
       };
       background = [
         {

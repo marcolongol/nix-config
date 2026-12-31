@@ -37,8 +37,12 @@
     security.pam.services = {
       # Only where an agent exists; login and sddm run before one starts, so it always failed there.
       sudo.sshAgentAuth = true;
-      # hyprlock tries the agent once, as it locks, which would only delay the PIN prompt.
-      hyprlock.sshAgentAuth = !config.roles.yubikeyLogin.enable;
+      hyprlock = {
+        # hyprlock tries the agent once, as it locks, which would only delay the PIN prompt.
+        sshAgentAuth = !config.roles.yubikeyLogin.enable;
+        # The password is locked there; asking for it anyway invites typing the PIN at the wrong prompt.
+        unixAuth = !config.roles.yubikeyLogin.enable;
+      };
     };
 
     # sudo must run PAM for the touch-to-auth path; roles/common.nix asserts this.

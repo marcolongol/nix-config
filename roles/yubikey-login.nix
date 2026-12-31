@@ -38,8 +38,18 @@ in {
           pinverification = 1;
         };
       };
-      # A remote login must never prompt for the key plugged in here.
-      services.sshd.u2f.enable = false;
+      services = {
+        # A remote login must never prompt for the key plugged in here.
+        sshd.u2f.enable = false;
+        # hyprlock restarts PAM as soon as it fails; wait for Enter, so the key is looked for when the user is ready.
+        hyprlock.rules.auth.u2f.settings = lib.mapAttrs (_: lib.mkForce) {
+          interactive = true;
+          prompt = "Insert YubiKey, press Enter";
+          cue = true;
+          # hyprlock only shows PAM messages that contain "Place your finger".
+          cue_prompt = "Place your finger on the YubiKey";
+        };
+      };
     };
 
     # FIDO2 login starts pcscd, which locks GnuPG's own card driver out; share the card through pcscd instead.
