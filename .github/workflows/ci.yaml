@@ -12,34 +12,13 @@ on:
 jobs:
   checks:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
-      - uses: 1password/load-secrets-action/configure@55bb48c218ea7595f76ba4566718d9d09d9ab9c8  # v5
-        with:
-          # Secrets go to this step only, not the whole workflow's env.
-          connect-host: ${{ secrets.OP_CONNECT_HOST }}
-          connect-token: ${{ secrets.OP_CONNECT_TOKEN }}
-
-      - uses: 1password/load-secrets-action@55bb48c218ea7595f76ba4566718d9d09d9ab9c8  # v5
-        id: op
-        with:
-          # Step outputs, not exported env: later steps (flake check, fmt,
-          # renovate) must not see the App's private key.
-          export-env: false
-        env:
-          BOT_APP_ID: op://homelab/GITHUB/GITHUB_APP_ID
-          BOT_APP_PRIVATE_KEY: op://homelab/GITHUB/GITHUB_APP_PRIVATE_KEY
-
-      - name: Generate Token
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc  # v3.4.0
-        id: app-token
-        with:
-          app-id: "${{ steps.op.outputs.BOT_APP_ID }}"
-          private-key: "${{ steps.op.outputs.BOT_APP_PRIVATE_KEY }}"
-
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
-          token: "${{ steps.app-token.outputs.token }}"
+          persist-credentials: false
 
       - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877  # v32
         with:
