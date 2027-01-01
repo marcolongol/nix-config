@@ -51,6 +51,9 @@
           }
         ];
 
+        # Blood refuses to run without its cache.
+        filesystem.allowWrite = ["~/.cache/blood"];
+
         # Egress allowlist; anything else prompts. Extend when a fetch fails.
         network.allowedDomains = [
           "github.com"

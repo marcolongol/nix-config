@@ -37,6 +37,14 @@
           ".lua" = "lua";
         };
       };
+      # From the project's dev shell: the version has to match the project.
+      blood = {
+        command = "blood";
+        args = ["lsp"];
+        extensionToLanguage = {
+          ".blood" = "blood";
+        };
+      };
       bash = {
         command = "${lib.getExe pkgs.bash-language-server}";
         args = ["start"];

@@ -68,6 +68,26 @@
         "type": "github"
       }
     },
+    "blood-nix": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798774459,
+        "narHash": "sha256-/a60eHfu/ldh/bxpkOPs7jRMz795FfBKU24hJVZp5nI=",
+        "owner": "grisetio",
+        "repo": "blood-nix",
+        "rev": "099288efcd8903807f3d17ecc854bed8f050d4e5",
+        "type": "github"
+      },
+      "original": {
+        "owner": "grisetio",
+        "repo": "blood-nix",
+        "type": "github"
+      }
+    },
     "claude-angular-skills": {
       "flake": false,
       "locked": {
@@ -691,6 +711,7 @@
     },
     "root": {
       "inputs": {
+        "blood-nix": "blood-nix",
         "claude-angular-skills": "claude-angular-skills",
         "claude-code-manifest": "claude-code-manifest",
         "claude-plugins-official": "claude-plugins-official",
