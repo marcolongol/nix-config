@@ -28,6 +28,9 @@ in {
       ui-ux-pro-max = inputs.claude-ui-ux-pro-max; # design-system generator (50+ styles, palettes, font pairings)
     };
 
+    # The sandbox skips writable paths that do not exist (settings.nix).
+    systemd.user.tmpfiles.rules = ["d %C/blood 0700"];
+
     # Agent worktrees live inside each repo.
     programs.git.ignores = [".claude/worktrees/"];
 
@@ -49,6 +52,7 @@ in {
       rulesDir = ./rules;
       skills = {
         interview-me = ./skills/interview-me.md;
+        blood = inputs.blood-nix.packages.${pkgs.stdenv.hostPlatform.system}.blood-skill-nix; # official skill, adapted to Nix
       };
       outputStyles = {
         caveman = ./output-styles/caveman.md;

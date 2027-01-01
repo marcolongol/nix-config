@@ -119,6 +119,12 @@
       flake = false;
     };
 
+    # Agent skill for the Blood language.
+    blood-nix = {
+      url = "github:grisetio/blood-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Renovate bumps the version (npm datasource) and re-locks; drop once nixpkgs keeps up.
     claude-code-manifest = {
       url = "file+https://downloads.claude.ai/claude-code-releases/2.1.358/manifest.zst.json";
