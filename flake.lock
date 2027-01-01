@@ -471,6 +471,9 @@
     },
     "nixievim": {
       "inputs": {
+        "blood-nix": [
+          "blood-nix"
+        ],
         "claudecode-nvim": "claudecode-nvim",
         "flake-parts": "flake-parts_2",
         "nixpkgs": [
@@ -482,11 +485,11 @@
         "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1798703823,
-        "narHash": "sha256-49rW4wTwxDmbVINZxPh+YRDvqx9rEMTXTPBWk0R3WpA=",
+        "lastModified": 1798780032,
+        "narHash": "sha256-0Q6pE5diLm1sIHe00GCXNKzLGwcB2+Rh/oiBfpjPzhU=",
         "owner": "marcolongol",
         "repo": "nixievim",
-        "rev": "7a7ff8e8f6fdb6464ccc47a86fe5ed1a2f3c1042",
+        "rev": "fc4c3d2616ab1fd44cf50ef6f13a7551e2fea958",
         "type": "github"
       },
       "original": {
